@@ -3,11 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HHG Admin – Dashboard</title>
+  <title>HHG Admin – Quản Trị Nội Dung</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="admin.css" />
+  <style>
+    .upload-box{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:rgba(255,255,255,0.04);border:1px dashed rgba(255,255,255,0.2);border-radius:10px;padding:12px}
+    .upload-preview{width:96px;height:72px;object-fit:cover;border-radius:8px;background:#111;border:1px solid rgba(255,255,255,0.12)}
+    .btn-upload{background:#e8500a;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:700;font-size:.82rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+    .btn-upload:hover{background:#c44008}
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:10px}
+    .gal-item{position:relative;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,0.14);background:#141422;display:flex;flex-direction:column}
+    .gal-thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:#111}
+    .gal-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .gal-del{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(220,38,38,0.92);color:#fff;font-size:.7rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+    .gal-tools{position:absolute;bottom:4px;left:4px;right:4px;display:flex;justify-content:space-between;gap:4px}
+    .gal-mini{background:rgba(15,15,26,0.82);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:4px;font-size:.68rem;padding:2px 5px;cursor:pointer}
+    .gal-mini:hover{background:#e8500a;border-color:#e8500a}
+    .gal-cap{width:100%;background:transparent;border:none;border-top:1px solid rgba(255,255,255,0.08);color:#fff;font-size:.72rem;padding:5px 6px;outline:none}
+    .gal-cap::placeholder{color:rgba(255,255,255,0.35)}
+    .drop-zone{border:2px dashed rgba(37,99,235,0.55);background:rgba(37,99,235,0.08);border-radius:10px;padding:14px;text-align:center;transition:.2s;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+    .drop-zone.dragover{border-color:#e8500a;background:rgba(232,80,10,0.14)}
+    .drop-zone small{color:rgba(255,255,255,0.65);font-size:.76rem}
+    .dyn-list{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+    .dyn-row{display:flex;gap:8px;align-items:flex-start;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:10px}
+    .dyn-row-fields{flex:1;display:grid;gap:8px}
+    .dyn-row-fields.cols-2{grid-template-columns:1fr 1.4fr}
+    .dyn-row-fields.cols-3{grid-template-columns:70px 1fr 1.4fr}
+    .dyn-row input,.dyn-row textarea{width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:8px;padding:8px 10px;color:#fff;font-family:inherit;font-size:.84rem}
+    .dyn-del{background:rgba(220,38,38,0.2);color:#f87171;border:1px solid rgba(220,38,38,0.35);border-radius:8px;width:34px;height:34px;cursor:pointer;flex-shrink:0}
+    .dyn-del:hover{background:#dc2626;color:#fff}
+    .btn-add-row{background:rgba(37,99,235,0.2);color:#93c5fd;border:1px dashed rgba(59,130,246,0.55);padding:8px 14px;border-radius:8px;font-weight:700;font-size:.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-bottom:14px}
+    .btn-add-row:hover{background:#2563eb;color:#fff}
+    .pub-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:22px;margin-bottom:18px}
+    .pub-card h3{margin:0 0 8px;color:#fff;font-size:1.05rem}
+    .pub-card p{margin:0 0 14px;color:rgba(255,255,255,0.68);font-size:.86rem;line-height:1.6}
+    .pub-status{margin-top:12px;font-size:.86rem;line-height:1.5;min-height:22px}
+    .btn-publish{background:#16a34a;color:#fff;border:none;padding:11px 22px;border-radius:10px;font-weight:700;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+    .btn-publish:hover{background:#15803d}
+    .btn-publish:disabled{opacity:.5;cursor:not-allowed}
+    .btn-secondary{background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.16);padding:10px 18px;border-radius:10px;font-weight:600;font-size:.86rem;cursor:pointer}
+    .btn-secondary:hover{background:rgba(255,255,255,0.18)}
+    .faq-admin-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:16px;margin-bottom:12px}
+    .faq-admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+    .faq-admin-head strong{color:#fff;font-size:.95rem}
+    .faq-admin-body{color:rgba(255,255,255,0.72);font-size:.85rem;line-height:1.5}
+    .draft-pill{background:rgba(255,183,3,0.18);color:#ffd166;border:1px solid rgba(255,183,3,0.4);padding:4px 10px;border-radius:50px;font-size:.74rem;font-weight:700;display:none}
+    .draft-pill.show{display:inline-block}
+  </style>
 </head>
 <body>
   <!-- SIDEBAR -->
@@ -27,35 +71,51 @@
       </a>
       <a href="#" class="sb-link" data-tab="projects" id="nav-projects">
         <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        Dự Án Thi Công
+        Dự Án &amp; Hình Ảnh
         <span class="sb-badge" id="badge-projects">21</span>
       </a>
       <a href="#" class="sb-link" data-tab="services" id="nav-services">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
         Dịch Vụ
       </a>
-      <a href="#" class="sb-link" data-tab="articles" id="nav-articles">
-        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-        Bài Viết Đầu Tư
-        <span class="sb-badge" id="badge-articles">4</span>
-      </a>
       <a href="#" class="sb-link" data-tab="testimonials" id="nav-testimonials">
         <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         Đánh Giá KH
         <span class="sb-badge" id="badge-testimonials">3</span>
       </a>
-      <div class="nav-section-label">Cài Đặt</div>
+      <a href="#" class="sb-link" data-tab="faqs" id="nav-faqs">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Câu Hỏi FAQ
+        <span class="sb-badge" id="badge-faqs">5</span>
+      </a>
+      <div class="nav-section-label">Cài Đặt &amp; Xuất Bản</div>
       <a href="#" class="sb-link" data-tab="company" id="nav-company">
         <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
         Thông Tin Công Ty
       </a>
       <a href="#" class="sb-link" data-tab="hero" id="nav-hero">
         <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        Hero &amp; Banner
+        Hero &amp; Slide Đầu Trang
+      </a>
+      <a href="#" class="sb-link" data-tab="about" id="nav-about">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        Về Chúng Tôi
+      </a>
+      <a href="#" class="sb-link" data-tab="management" id="nav-management">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Quản Lý Dự Án
+      </a>
+      <a href="#" class="sb-link" data-tab="mep" id="nav-mep">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Thi Công Cơ Điện ME
       </a>
       <a href="#" class="sb-link" data-tab="stats" id="nav-stats">
         <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         Thống Kê Số Liệu
+      </a>
+      <a href="#" class="sb-link" data-tab="publish" id="nav-publish">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Xuất Bản Lên Web
       </a>
     </nav>
     <div class="sidebar-footer">
@@ -74,10 +134,9 @@
 
   <!-- MAIN -->
   <main class="main-content">
-    <!-- TOP BAR -->
     <header class="topbar">
       <div class="topbar-left">
-        <button class="sidebar-toggle" id="sidebarToggle">
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Thu gọn menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
         <div class="breadcrumb">
@@ -85,6 +144,7 @@
           <span class="bc-sep">/</span>
           <span class="bc-current" id="breadcrumbCurrent">Tổng Quan</span>
         </div>
+        <span class="draft-pill" id="draftPill">● Có thay đổi chưa xuất bản</span>
       </div>
       <div class="topbar-right">
         <a href="../index.html" target="_blank" class="btn-preview">
@@ -93,30 +153,29 @@
         </a>
         <button class="btn-save-all" id="globalSaveBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-          Lưu Tất Cả
+          Lưu &amp; Xuất Bản
         </button>
       </div>
     </header>
 
-    <!-- TOAST NOTIFICATION -->
     <div class="toast" id="toast"></div>
 
     <!-- ===== TAB: OVERVIEW ===== -->
     <section class="tab-panel active" id="tab-overview">
       <div class="panel-header">
-        <h2>Tổng Quan</h2>
-        <p>Chào mừng trở lại, <strong id="welcomeName">Admin</strong>! Đây là tổng quan hệ thống.</p>
+        <h2>Tổng Quan Quản Trị</h2>
+        <p>Chào mừng <strong id="welcomeName">Admin</strong>! Bạn có toàn quyền thêm, sửa, xoá ảnh, công trình và mọi nội dung trên website.</p>
       </div>
       <div class="overview-cards">
         <div class="ov-card orange">
           <div class="ov-icon">🏗️</div>
           <div class="ov-num" id="ov-projects">21</div>
-          <div class="ov-label">Dự Án Thi Công</div>
+          <div class="ov-label">Dự Án Đang Hiển Thị</div>
         </div>
         <div class="ov-card blue">
-          <div class="ov-icon">📰</div>
-          <div class="ov-num" id="ov-articles">4</div>
-          <div class="ov-label">Bài Viết Đầu Tư</div>
+          <div class="ov-icon">📦</div>
+          <div class="ov-num" id="ov-services">3</div>
+          <div class="ov-label">Dịch Vụ Chính</div>
         </div>
         <div class="ov-card green">
           <div class="ov-icon">⭐</div>
@@ -124,30 +183,29 @@
           <div class="ov-label">Đánh Giá Khách Hàng</div>
         </div>
         <div class="ov-card gold">
-          <div class="ov-icon">📦</div>
-          <div class="ov-num">4</div>
-          <div class="ov-label">Dịch Vụ</div>
+          <div class="ov-icon">❓</div>
+          <div class="ov-num" id="ov-faqs">5</div>
+          <div class="ov-label">Câu Hỏi Thường Gặp</div>
         </div>
       </div>
       <div class="quick-actions">
         <h3>Thao Tác Nhanh</h3>
         <div class="qa-grid">
-          <button class="qa-btn" onclick="switchTab('projects')">➕ Thêm Dự Án Mới</button>
-          <button class="qa-btn" onclick="switchTab('articles')">✍️ Thêm Bài Viết</button>
-          <button class="qa-btn" onclick="switchTab('testimonials')">💬 Thêm Đánh Giá</button>
-          <button class="qa-btn" onclick="switchTab('company')">🏢 Sửa Thông Tin Công Ty</button>
-          <button class="qa-btn" onclick="switchTab('hero')">🖼️ Chỉnh Sửa Hero</button>
-          <button class="qa-btn" onclick="resetAllData()">🔄 Khôi Phục Dữ Liệu Gốc</button>
+          <button class="qa-btn" onclick="openAddProject()">➕ Thêm Công Trình &amp; Ảnh</button>
+          <button class="qa-btn" onclick="switchTab('hero')">🎯 Sửa Hero &amp; Slide Ảnh</button>
+          <button class="qa-btn" onclick="switchTab('about')">🏢 Sửa Về Chúng Tôi</button>
+          <button class="qa-btn" onclick="switchTab('management')">📋 Sửa Quản Lý Dự Án</button>
+          <button class="qa-btn" onclick="switchTab('mep')">⚡ Sửa Cơ Điện ME</button>
+          <button class="qa-btn" onclick="switchTab('publish')">🚀 Xuất Bản Lên Website</button>
         </div>
       </div>
       <div class="info-box">
-        <h4>ℹ️ Hướng Dẫn Sử Dụng</h4>
+        <h4>ℹ️ Quyền Quản Trị Riêng Cho Admin</h4>
         <ul>
-          <li>Chọn mục cần quản lý ở thanh sidebar bên trái</li>
-          <li>Nhấn <strong>Thêm Mới</strong> để tạo nội dung mới</li>
-          <li>Nhấn biểu tượng ✏️ để chỉnh sửa, 🗑️ để xoá</li>
-          <li>Nhấn <strong>Lưu Tất Cả</strong> để lưu và đồng bộ với trang web</li>
-          <li>Sau khi lưu, làm mới trang chủ để thấy thay đổi</li>
+          <li>Khách truy cập bình thường <strong>không thấy</strong> bất kỳ nút Admin hay nút chỉnh sửa nào.</li>
+          <li>Khi bạn đăng nhập Admin, bạn có thể nhấn <strong>✏️ Sửa</strong> ngay trên từng công trình ở trang chủ hoặc quản lý toàn bộ tại đây.</li>
+          <li>Mỗi công trình hỗ trợ <strong>tải ảnh đại diện từ máy tính</strong> và <strong>bổ sung nhiều ảnh thực tế (Album)</strong>.</li>
+          <li>Nhấn <strong>Lưu &amp; Xuất Bản</strong> để lưu trực tiếp vào dự án hoặc đẩy thẳng lên GitHub Pages cho mọi khách hàng xem.</li>
         </ul>
       </div>
     </section>
@@ -156,27 +214,27 @@
     <section class="tab-panel" id="tab-projects">
       <div class="panel-header">
         <div>
-          <h2>Quản Lý Dự Án Thi Công</h2>
-          <p>Thêm, sửa, xoá các công trình đã thực hiện</p>
+          <h2>Quản Lý Dự Án &amp; Hình Ảnh</h2>
+          <p>Thêm, sửa, xoá công trình, đổi ảnh đại diện và bổ sung nhiều ảnh cho từng công trình</p>
         </div>
         <button class="btn-add" id="addProjectBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          Thêm Dự Án
+          Thêm Công Trình
         </button>
       </div>
       <div class="search-bar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="projectSearch" placeholder="Tìm kiếm dự án..." />
+        <input type="text" id="projectSearch" placeholder="Tìm kiếm tên công trình hoặc địa điểm..." />
       </div>
       <div class="data-table-wrap">
         <table class="data-table" id="projectsTable">
           <thead>
             <tr>
               <th>#</th>
-              <th>Tên Dự Án</th>
+              <th>Tên Công Trình</th>
               <th>Danh Mục</th>
               <th>Địa Điểm</th>
-              <th>Hình Ảnh</th>
+              <th>Ảnh</th>
               <th>Trạng Thái</th>
               <th>Thao Tác</th>
             </tr>
@@ -189,28 +247,9 @@
     <!-- ===== TAB: SERVICES ===== -->
     <section class="tab-panel" id="tab-services">
       <div class="panel-header">
-        <div><h2>Quản Lý Dịch Vụ</h2><p>Chỉnh sửa 4 dịch vụ chính của công ty</p></div>
+        <div><h2>Quản Lý Dịch Vụ</h2><p>Chỉnh sửa tiêu đề và mô tả các dịch vụ chính</p></div>
       </div>
       <div class="services-editor" id="servicesEditor"></div>
-    </section>
-
-    <!-- ===== TAB: ARTICLES ===== -->
-    <section class="tab-panel" id="tab-articles">
-      <div class="panel-header">
-        <div><h2>Quản Lý Bài Viết Đầu Tư</h2><p>Thêm, sửa, xoá bài viết tư vấn đầu tư</p></div>
-        <button class="btn-add" id="addArticleBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          Thêm Bài Viết
-        </button>
-      </div>
-      <div class="data-table-wrap">
-        <table class="data-table" id="articlesTable">
-          <thead>
-            <tr><th>#</th><th>Tiêu Đề</th><th>Ngày Đăng</th><th>Tóm Tắt</th><th>Thao Tác</th></tr>
-          </thead>
-          <tbody id="articlesTbody"></tbody>
-        </table>
-      </div>
     </section>
 
     <!-- ===== TAB: TESTIMONIALS ===== -->
@@ -225,9 +264,21 @@
       <div class="testimonials-grid" id="testimonialsGrid"></div>
     </section>
 
+    <!-- ===== TAB: FAQS ===== -->
+    <section class="tab-panel" id="tab-faqs">
+      <div class="panel-header">
+        <div><h2>Quản Lý Câu Hỏi Thường Gặp (FAQ)</h2><p>Thêm, sửa, xoá câu hỏi giải đáp khách hàng</p></div>
+        <button class="btn-add" id="addFaqBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Thêm Câu Hỏi
+        </button>
+      </div>
+      <div id="faqsList"></div>
+    </section>
+
     <!-- ===== TAB: COMPANY ===== -->
     <section class="tab-panel" id="tab-company">
-      <div class="panel-header"><div><h2>Thông Tin Công Ty</h2><p>Chỉnh sửa địa chỉ, hotline, email...</p></div></div>
+      <div class="panel-header"><div><h2>Thông Tin Công Ty</h2><p>Chỉnh sửa địa chỉ, hotline, Zalo, email...</p></div></div>
       <div class="edit-form" id="companyForm">
         <div class="form-row">
           <div class="fg"><label>Tên Công Ty</label><input type="text" id="cmp-name" /></div>
@@ -238,53 +289,183 @@
           <div class="fg"><label>Hotline 2</label><input type="tel" id="cmp-phone2" /></div>
         </div>
         <div class="form-row">
-          <div class="fg"><label>Email</label><input type="email" id="cmp-email" /></div>
-          <div class="fg"><label>Fanpage Facebook</label><input type="url" id="cmp-facebook" /></div>
+          <div class="fg"><label>Số Zalo (hoặc link zalo.me/...)</label><input type="text" id="cmp-zalo" /></div>
+          <div class="fg"><label>Email hiển thị &amp; nhận khách</label><input type="email" id="cmp-email" /></div>
+        </div>
+        <div class="form-row">
+          <div class="fg"><label>Link Facebook (để trống nếu ẩn)</label><input type="url" id="cmp-facebook" placeholder="https://facebook.com/..." /></div>
+          <div class="fg"><label>Link YouTube (để trống nếu ẩn)</label><input type="url" id="cmp-youtube" placeholder="https://youtube.com/..." /></div>
         </div>
         <div class="fg"><label>Địa Chỉ Văn Phòng</label><input type="text" id="cmp-address" /></div>
         <div class="fg"><label>Nhà Máy Sản Xuất</label><input type="text" id="cmp-factory" /></div>
         <div class="fg"><label>Slogan / Phương Châm</label><input type="text" id="cmp-slogan" /></div>
-        <div class="fg"><label>Mô Tả Ngắn (Giới Thiệu)</label><textarea id="cmp-desc" rows="4"></textarea></div>
+        <div class="fg"><label>Mô Tả Ngắn (Chân trang)</label><textarea id="cmp-desc" rows="3"></textarea></div>
         <button class="btn-save-form" onclick="saveCompany()">💾 Lưu Thông Tin Công Ty</button>
       </div>
     </section>
 
     <!-- ===== TAB: HERO ===== -->
     <section class="tab-panel" id="tab-hero">
-      <div class="panel-header"><div><h2>Hero &amp; Urgency Banner</h2><p>Chỉnh sửa nội dung hero slider và banner khuyến mãi</p></div></div>
+      <div class="panel-header"><div><h2>Hero &amp; Slide Đầu Trang</h2><p>Chỉnh sửa chữ, cam kết tin cậy, ảnh nền slideshow và banner khuyến mãi</p></div></div>
       <div class="edit-form">
-        <h3 class="sub-heading">🎯 Hero Section</h3>
+        <h3 class="sub-heading">🎯 Nội Dung Hero</h3>
         <div class="fg"><label>Tiêu Đề Phụ (Eyebrow)</label><input type="text" id="hero-eyebrow" /></div>
-        <div class="fg"><label>Tiêu Đề Chính (H1)</label><input type="text" id="hero-title" /></div>
-        <div class="fg"><label>Chữ Màu Cam (Accent)</label><input type="text" id="hero-accent" /></div>
+        <div class="form-row">
+          <div class="fg"><label>Tiêu Đề Chính (H1)</label><input type="text" id="hero-title" /></div>
+          <div class="fg"><label>Chữ Màu Cam (Accent)</label><input type="text" id="hero-accent" /></div>
+        </div>
         <div class="fg"><label>Mô Tả Hero</label><input type="text" id="hero-subtitle" /></div>
         <div class="form-row">
           <div class="fg"><label>Nút CTA 1</label><input type="text" id="hero-btn1" /></div>
           <div class="fg"><label>Nút CTA 2</label><input type="text" id="hero-btn2" /></div>
         </div>
+
         <hr class="divider" />
-        <h3 class="sub-heading">🔥 Urgency Banner</h3>
-        <div class="fg"><label>Nội Dung Banner</label><input type="text" id="urgency-text" /></div>
+        <h3 class="sub-heading">✔ Dòng Cam Kết Dưới Nút (Thêm / Sửa / Xoá)</h3>
+        <div class="dyn-list" id="heroTrustList"></div>
+        <button type="button" class="btn-add-row" onclick="addHeroTrust()">➕ Thêm Dòng Cam Kết</button>
+
+        <hr class="divider" />
+        <h3 class="sub-heading">🖼️ Ảnh Nền Slide Đầu Trang</h3>
+        <label class="btn-upload" style="background:#2563eb;margin-bottom:10px">
+          📤 + Tải Ảnh Slide Từ Máy (chọn 1 hoặc nhiều ảnh)
+          <input type="file" id="hero-slides-file" accept="image/*" multiple style="display:none" />
+        </label>
+        <div class="gallery-grid" id="heroSlidesGrid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div>
+
+        <hr class="divider" />
+        <h3 class="sub-heading">🔥 Banner Ưu Đãi</h3>
+        <div class="fg"><label>Nội Dung Banner (dùng {thang} để tự hiện tháng hiện tại)</label><input type="text" id="urgency-text" /></div>
         <div class="fg"><label>Text Nút CTA</label><input type="text" id="urgency-cta" /></div>
         <div class="toggle-row">
           <label class="toggle-label">Hiển Thị Banner</label>
-          <label class="toggle">
-            <input type="checkbox" id="urgency-show" />
-            <span class="toggle-slider"></span>
-          </label>
+          <label class="toggle"><input type="checkbox" id="urgency-show" /><span class="toggle-slider"></span></label>
         </div>
-        <button class="btn-save-form" onclick="saveHero()">💾 Lưu Cài Đặt Hero</button>
+        <button class="btn-save-form" onclick="saveHero()">💾 Lưu Hero &amp; Slide</button>
+      </div>
+    </section>
+
+    <!-- ===== TAB: ABOUT ===== -->
+    <section class="tab-panel" id="tab-about">
+      <div class="panel-header"><div><h2>Về Chúng Tôi</h2><p>Chỉnh sửa ảnh, đoạn giới thiệu và các điểm mạnh của công ty</p></div></div>
+      <div class="edit-form">
+        <div class="toggle-row">
+          <label class="toggle-label">Hiển Thị Mục Về Chúng Tôi</label>
+          <label class="toggle"><input type="checkbox" id="ab-show" checked /><span class="toggle-slider"></span></label>
+        </div>
+        <div class="fg"><label>Tiêu Đề Phụ</label><input type="text" id="ab-eyebrow" /></div>
+        <div class="form-row">
+          <div class="fg"><label>Tiêu Đề Chính (dòng 1)</label><input type="text" id="ab-title" /></div>
+          <div class="fg"><label>Chữ Màu Cam (dòng 2)</label><input type="text" id="ab-accent" /></div>
+        </div>
+        <div class="form-row">
+          <div class="fg"><label>Số Trên Huy Hiệu (VD: 10+)</label><input type="text" id="ab-badge-num" /></div>
+          <div class="fg"><label>Chữ Huy Hiệu (VD: Năm Kinh Nghiệm)</label><input type="text" id="ab-badge-text" /></div>
+        </div>
+        <div class="fg">
+          <label>Ảnh Minh Hoạ</label>
+          <div class="upload-box">
+            <img id="ab-img-preview" class="upload-preview" src="../images/project_livingroom.jpg" alt="" />
+            <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+              <label class="btn-upload">📤 Tải ảnh từ máy<input type="file" id="ab-img-file" accept="image/*" style="display:none" /></label>
+              <input type="text" id="ab-img" placeholder="images/project_livingroom.jpg" />
+            </div>
+          </div>
+        </div>
+        <hr class="divider" />
+        <h3 class="sub-heading">📝 Đoạn Văn Giới Thiệu (Thêm / Sửa / Xoá)</h3>
+        <div class="dyn-list" id="aboutParaList"></div>
+        <button type="button" class="btn-add-row" onclick="addAboutPara()">➕ Thêm Đoạn Văn</button>
+
+        <hr class="divider" />
+        <h3 class="sub-heading">✦ Điểm Nổi Bật (Thêm / Sửa / Xoá)</h3>
+        <div class="dyn-list" id="aboutFeatList"></div>
+        <button type="button" class="btn-add-row" onclick="addAboutFeat()">➕ Thêm Điểm Nổi Bật</button>
+
+        <div class="fg"><label>Chữ Nút CTA</label><input type="text" id="ab-cta" /></div>
+        <button class="btn-save-form" onclick="saveAbout()">💾 Lưu Mục Về Chúng Tôi</button>
+      </div>
+    </section>
+
+    <!-- ===== TAB: MANAGEMENT ===== -->
+    <section class="tab-panel" id="tab-management">
+      <div class="panel-header"><div><h2>Tư Vấn Quản Lý Dự Án</h2><p>Chỉnh sửa ảnh, mô tả, danh sách hạng mục và nút kêu gọi hành động</p></div></div>
+      <div class="edit-form">
+        <div class="toggle-row">
+          <label class="toggle-label">Hiển Thị Mục Quản Lý Dự Án</label>
+          <label class="toggle"><input type="checkbox" id="mg-show" checked /><span class="toggle-slider"></span></label>
+        </div>
+        <div class="fg"><label>Tiêu Đề Phụ</label><input type="text" id="mg-eyebrow" /></div>
+        <div class="form-row">
+          <div class="fg"><label>Tiêu Đề Chính</label><input type="text" id="mg-title" /></div>
+          <div class="fg"><label>Chữ Màu Cam</label><input type="text" id="mg-accent" /></div>
+        </div>
+        <div class="fg"><label>Đoạn Mô Tả</label><textarea id="mg-desc" rows="3"></textarea></div>
+        <div class="fg">
+          <label>Ảnh Minh Hoạ &amp; Nhãn Góc Ảnh</label>
+          <div class="upload-box">
+            <img id="mg-img-preview" class="upload-preview" src="../images/project_office.jpg" alt="" />
+            <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+              <label class="btn-upload">📤 Tải ảnh từ máy<input type="file" id="mg-img-file" accept="image/*" style="display:none" /></label>
+              <input type="text" id="mg-img" placeholder="images/project_office.jpg" />
+            </div>
+          </div>
+        </div>
+        <div class="fg"><label>Nhãn Góc Ảnh (để trống nếu ẩn)</label><input type="text" id="mg-chip" /></div>
+        <hr class="divider" />
+        <h3 class="sub-heading">✔ Danh Sách Hạng Mục (Thêm / Sửa / Xoá)</h3>
+        <div class="dyn-list" id="mgItemsList"></div>
+        <button type="button" class="btn-add-row" onclick="addMgItem()">➕ Thêm Hạng Mục</button>
+        <div class="form-row">
+          <div class="fg"><label>Nút Chính (Cam)</label><input type="text" id="mg-cta" /></div>
+          <div class="fg"><label>Nút Gọi Chuyên Gia</label><input type="text" id="mg-call" /></div>
+        </div>
+        <button class="btn-save-form" onclick="saveManagement()">💾 Lưu Mục Quản Lý Dự Án</button>
+      </div>
+    </section>
+
+    <!-- ===== TAB: MEP ===== -->
+    <section class="tab-panel" id="tab-mep">
+      <div class="panel-header"><div><h2>Thi Công Cơ Điện ME</h2><p>Chỉnh sửa ảnh, mô tả và các ô hạng mục hệ thống cơ điện</p></div></div>
+      <div class="edit-form">
+        <div class="toggle-row">
+          <label class="toggle-label">Hiển Thị Mục Cơ Điện ME</label>
+          <label class="toggle"><input type="checkbox" id="mep-show" checked /><span class="toggle-slider"></span></label>
+        </div>
+        <div class="fg"><label>Tiêu Đề Phụ</label><input type="text" id="mep-eyebrow" /></div>
+        <div class="form-row">
+          <div class="fg"><label>Tiêu Đề Chính</label><input type="text" id="mep-title" /></div>
+          <div class="fg"><label>Chữ Màu Cam</label><input type="text" id="mep-accent" /></div>
+        </div>
+        <div class="fg"><label>Đoạn Mô Tả</label><textarea id="mep-desc" rows="3"></textarea></div>
+        <div class="fg">
+          <label>Ảnh Minh Hoạ &amp; Nhãn Góc Ảnh</label>
+          <div class="upload-box">
+            <img id="mep-img-preview" class="upload-preview" src="../images/project_mep.jpg" alt="" />
+            <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+              <label class="btn-upload">📤 Tải ảnh từ máy<input type="file" id="mep-img-file" accept="image/*" style="display:none" /></label>
+              <input type="text" id="mep-img" placeholder="images/project_mep.jpg" />
+            </div>
+          </div>
+        </div>
+        <div class="fg"><label>Nhãn Góc Ảnh (để trống nếu ẩn)</label><input type="text" id="mep-chip" /></div>
+        <hr class="divider" />
+        <h3 class="sub-heading">⚡ Các Hộp Hạng Mục Cơ Điện (Thêm / Sửa / Xoá)</h3>
+        <div class="dyn-list" id="mepItemsList"></div>
+        <button type="button" class="btn-add-row" onclick="addMepItem()">➕ Thêm Hộp Hạng Mục</button>
+        <div class="fg"><label>Chữ Nút CTA</label><input type="text" id="mep-cta" /></div>
+        <button class="btn-save-form" onclick="saveMep()">💾 Lưu Mục Cơ Điện ME</button>
       </div>
     </section>
 
     <!-- ===== TAB: STATS ===== -->
     <section class="tab-panel" id="tab-stats">
-      <div class="panel-header"><div><h2>Thống Kê Số Liệu</h2><p>Chỉnh sửa các con số hiển thị trên trang chủ</p></div></div>
+      <div class="panel-header"><div><h2>Thống Kê Số Liệu</h2><p>Chỉnh sửa 4 con số nổi bật trên trang chủ</p></div></div>
       <div class="edit-form">
         <div class="stats-editor">
           <div class="stat-edit-card">
             <div class="stat-icon">🏗️</div>
-            <div class="fg"><label>Số Dự Án Hoàn Thành</label><input type="number" id="stat-projects" /></div>
+            <div class="fg"><label>Số Dự Án</label><input type="number" id="stat-projects" /></div>
             <div class="fg"><label>Nhãn</label><input type="text" id="stat-projects-label" /></div>
           </div>
           <div class="stat-edit-card">
@@ -294,7 +475,7 @@
           </div>
           <div class="stat-edit-card">
             <div class="stat-icon">😊</div>
-            <div class="fg"><label>Khách Hàng Hài Lòng</label><input type="number" id="stat-clients" /></div>
+            <div class="fg"><label>Khách Hàng</label><input type="number" id="stat-clients" /></div>
             <div class="fg"><label>Nhãn</label><input type="text" id="stat-clients-label" /></div>
           </div>
           <div class="stat-edit-card">
@@ -306,19 +487,57 @@
         <button class="btn-save-form" onclick="saveStats()">💾 Lưu Số Liệu</button>
       </div>
     </section>
+
+    <!-- ===== TAB: PUBLISH ===== -->
+    <section class="tab-panel" id="tab-publish">
+      <div class="panel-header">
+        <div><h2>Xuất Bản Lên Website</h2><p>Đồng bộ toàn bộ ảnh và nội dung đã chỉnh sửa để mọi khách truy cập trên mạng đều thấy</p></div>
+      </div>
+
+      <div class="pub-card" id="localSaveCard" style="display:none">
+        <h3>💻 Lưu &amp; Đẩy Lên GitHub Từ Máy Tính (1-Click, Không Cần Token)</h3>
+        <p>Bạn đang mở trang ở <code>localhost</code>. Lưu trực tiếp vào dự án và bấm <strong>Đẩy Lên GitHub Ngay</strong> để cập nhật thẳng lên <strong>github.com/quyenvuvan123/haihoa2024</strong>.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn-publish" id="btnLocalSave">💾 Lưu Vào Dự Án</button>
+          <button class="btn-publish" id="btnLocalGitPush" style="background:#e8500a">🚀 Đẩy Lên GitHub Ngay</button>
+        </div>
+        <div class="pub-status" id="localSaveStatus"></div>
+      </div>
+
+      <div class="pub-card">
+        <h3>🌐 Xuất Bản Từ Xa Qua GitHub Token (Dùng khi mở trên điện thoại / máy khác)</h3>
+        <p>Tạo mã token tại <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:#60a5fa;text-decoration:underline">github.com/settings/personal-access-tokens/new</a> (chọn repo <code>haihoa2024</code> → quyền <strong>Contents: Read and write</strong>), sau đó dán mã bắt đầu bằng <code>github_pat_...</code> vào ô dưới:</p>
+        <div class="edit-form" style="max-width:640px">
+          <div class="form-row">
+            <div class="fg"><label>GitHub Repo (owner/repo)</label><input type="text" id="gh-repo" value="quyenvuvan123/haihoa2024" /></div>
+            <div class="fg"><label>Nhánh (Branch)</label><input type="text" id="gh-branch" value="main" /></div>
+          </div>
+          <div class="fg">
+            <label>GitHub Personal Access Token (Fine-grained: Contents = Read &amp; Write)</label>
+            <input type="password" id="gh-token" placeholder="github_pat_... hoặc ghp_..." />
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn-publish" id="btnGithubPublish">🚀 Xuất Bản Lên GitHub Ngay</button>
+            <button class="btn-secondary" id="btnDownloadJson">⬇️ Tải file content.json</button>
+            <button class="btn-secondary" onclick="discardDraft()">↩️ Huỷ Bản Nháp</button>
+          </div>
+          <div class="pub-status" id="ghPublishStatus"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ===== MODAL: Project Form ===== -->
   <div class="modal-overlay" id="projectModal">
-    <div class="modal">
+    <div class="modal" style="max-width:680px">
       <div class="modal-header">
-        <h3 id="projectModalTitle">Thêm Dự Án Mới</h3>
+        <h3 id="projectModalTitle">Thêm Công Trình Mới</h3>
         <button class="modal-close" onclick="closeModal('projectModal')">✕</button>
       </div>
       <div class="modal-body">
         <input type="hidden" id="pm-id" />
         <div class="form-row">
-          <div class="fg"><label>Tên Dự Án <span class="req">*</span></label><input type="text" id="pm-name" placeholder="Tên công trình..." /></div>
+          <div class="fg"><label>Tên Công Trình <span class="req">*</span></label><input type="text" id="pm-name" placeholder="VD: Căn hộ tại Golden Park..." /></div>
           <div class="fg">
             <label>Danh Mục <span class="req">*</span></label>
             <select id="pm-cat">
@@ -333,25 +552,52 @@
           <div class="fg"><label>Loại (hiển thị)</label><input type="text" id="pm-type" placeholder="VD: Căn Hộ Cao Cấp, Biệt Thự..." /></div>
           <div class="fg"><label>Địa Điểm</label><input type="text" id="pm-loc" placeholder="VD: Cầu Giấy, Hà Nội" /></div>
         </div>
-        <div class="fg"><label>Nhãn Badge (để trống nếu không có)</label><input type="text" id="pm-badge" placeholder="VD: Penthouse, Nổi Bật..." /></div>
-        <div class="fg"><label>Tên File Hình Ảnh</label>
-          <select id="pm-img">
-            <option value="images/hero_interior.png">hero_interior.png</option>
-            <option value="images/project_amber.png">project_amber.png</option>
-            <option value="images/project_bedroom.png">project_bedroom.png</option>
-            <option value="images/project_cigar.png">project_cigar.png</option>
-            <option value="images/project_danang.png">project_danang.png</option>
-            <option value="images/project_ecopark.png">project_ecopark.png</option>
-            <option value="images/project_karaoke.png">project_karaoke.png</option>
-            <option value="images/project_kitchen.png">project_kitchen.png</option>
-            <option value="images/project_livingroom.png">project_livingroom.png</option>
-            <option value="images/project_mep.png">project_mep.png</option>
-            <option value="images/project_office.png">project_office.png</option>
-            <option value="images/project_sunshine.png">project_sunshine.png</option>
-          </select>
+        <div class="fg"><label>Mô Tả Chi Tiết Công Trình (hiển thị khi bấm vào xem)</label><textarea id="pm-desc" rows="3" placeholder="Diện tích, phong cách, vật liệu, thời gian hoàn thiện..."></textarea></div>
+
+        <!-- Ảnh đại diện -->
+        <div class="fg">
+          <label>Ảnh Đại Diện Công Trình</label>
+          <div class="upload-box">
+            <img id="pm-img-preview" class="upload-preview" src="../images/hero_interior.jpg" alt="" />
+            <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <label class="btn-upload">
+                  📤 Tải ảnh từ máy
+                  <input type="file" id="pm-img-file" accept="image/*" style="display:none" />
+                </label>
+                <select id="pm-img" style="flex:1;min-width:160px">
+                  <option value="images/hero_interior.jpg">hero_interior.jpg</option>
+                  <option value="images/project_amber.jpg">project_amber.jpg</option>
+                  <option value="images/project_bedroom.jpg">project_bedroom.jpg</option>
+                  <option value="images/project_cigar.jpg">project_cigar.jpg</option>
+                  <option value="images/project_danang.jpg">project_danang.jpg</option>
+                  <option value="images/project_ecopark.jpg">project_ecopark.jpg</option>
+                  <option value="images/project_karaoke.jpg">project_karaoke.jpg</option>
+                  <option value="images/project_kitchen.jpg">project_kitchen.jpg</option>
+                  <option value="images/project_livingroom.jpg">project_livingroom.jpg</option>
+                  <option value="images/project_mep.jpg">project_mep.jpg</option>
+                  <option value="images/project_office.jpg">project_office.jpg</option>
+                  <option value="images/project_sunshine.jpg">project_sunshine.jpg</option>
+                </select>
+              </div>
+              <input type="text" id="pm-img-custom" placeholder="Hoặc dán URL ảnh tùy chỉnh..." />
+            </div>
+          </div>
         </div>
-        <div class="fg"><label>URL Hình Ảnh Tùy Chỉnh (tuỳ chọn)</label><input type="text" id="pm-img-custom" placeholder="Hoặc nhập đường dẫn hình ảnh..." /></div>
+
+        <!-- Album ảnh bổ sung -->
+        <div class="fg">
+          <label>Album Toàn Bộ Ảnh Công Trình (<span id="pm-gallery-count">0</span> ảnh bổ sung)</label>
+          <label class="drop-zone" id="pm-drop-zone">
+            <span class="btn-upload" style="background:#2563eb;pointer-events:none">🖼️ + Chọn Nhiều Ảnh Từ Máy (hoặc kéo thả ảnh vào đây)</span>
+            <small>Có thể chọn cùng lúc 5, 10, 20 ảnh – tự động tối ưu dung lượng</small>
+            <input type="file" id="pm-gallery-files" accept="image/*" multiple style="display:none" />
+          </label>
+          <div class="gallery-grid" id="pm-gallery-preview" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))"></div>
+        </div>
+
         <div class="form-row">
+          <div class="fg"><label>Nhãn Badge (để trống nếu không có)</label><input type="text" id="pm-badge" placeholder="VD: Penthouse, Nổi Bật..." /></div>
           <div class="fg">
             <label>Chiều Cao Card</label>
             <select id="pm-size">
@@ -371,39 +617,7 @@
       </div>
       <div class="modal-footer">
         <button class="btn-cancel" onclick="closeModal('projectModal')">Hủy</button>
-        <button class="btn-confirm" id="saveProjectBtn">💾 Lưu Dự Án</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===== MODAL: Article Form ===== -->
-  <div class="modal-overlay" id="articleModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 id="articleModalTitle">Thêm Bài Viết</h3>
-        <button class="modal-close" onclick="closeModal('articleModal')">✕</button>
-      </div>
-      <div class="modal-body">
-        <input type="hidden" id="am-id" />
-        <div class="fg"><label>Tiêu Đề <span class="req">*</span></label><input type="text" id="am-title" placeholder="Tiêu đề bài viết..." /></div>
-        <div class="form-row">
-          <div class="fg"><label>Ngày Đăng</label><input type="date" id="am-date" /></div>
-          <div class="fg"><label>Nhãn</label><input type="text" id="am-tag" placeholder="VD: Đầu Tư, Bất Động Sản..." /></div>
-        </div>
-        <div class="fg"><label>Tóm Tắt</label><textarea id="am-excerpt" rows="3" placeholder="Nội dung tóm tắt..."></textarea></div>
-        <div class="fg"><label>Hình Ảnh</label>
-          <select id="am-img">
-            <option value="images/project_office.png">project_office.png</option>
-            <option value="images/project_kitchen.png">project_kitchen.png</option>
-            <option value="images/project_mep.png">project_mep.png</option>
-            <option value="images/project_bedroom.png">project_bedroom.png</option>
-            <option value="images/project_ecopark.png">project_ecopark.png</option>
-          </select>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn-cancel" onclick="closeModal('articleModal')">Hủy</button>
-        <button class="btn-confirm" id="saveArticleBtn">💾 Lưu Bài Viết</button>
+        <button class="btn-confirm" id="saveProjectBtn">💾 Lưu Công Trình</button>
       </div>
     </div>
   </div>
@@ -432,6 +646,24 @@
       <div class="modal-footer">
         <button class="btn-cancel" onclick="closeModal('testimonialModal')">Hủy</button>
         <button class="btn-confirm" id="saveTestimonialBtn">💾 Lưu Đánh Giá</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: FAQ Form ===== -->
+  <div class="modal-overlay" id="faqModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="faqModalTitle">Thêm Câu Hỏi</h3>
+        <button class="modal-close" onclick="closeModal('faqModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="fg"><label>Câu Hỏi <span class="req">*</span></label><input type="text" id="fq-q" placeholder="VD: Thời gian thi công mất bao lâu?" /></div>
+        <div class="fg"><label>Câu Trả Lời <span class="req">*</span></label><textarea id="fq-a" rows="4" placeholder="Nội dung giải đáp..."></textarea></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeModal('faqModal')">Hủy</button>
+        <button class="btn-confirm" id="saveFaqBtn">💾 Lưu Câu Hỏi</button>
       </div>
     </div>
   </div>

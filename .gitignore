@@ -20,3 +20,9 @@ dist/
 # Temp
 *.tmp
 *.bak
+
+# Unrelated workspace folders (keep haihoa2024 repo clean)
+app/
+components/
+content-os/
+lib/

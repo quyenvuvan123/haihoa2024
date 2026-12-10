@@ -1,375 +1,513 @@
 /* ===================================================
    HHG – script.js | Interactive behaviors
+   Works with content rendered by content.js (event delegation).
    =================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
+  'use strict';
 
-  /* =========================================
-     0. URGENCY BANNER CLOSE
-     ========================================= */
-  const urgencyClose = document.getElementById('urgencyClose');
-  const urgencyBanner = document.getElementById('urgencyBanner');
-  if (urgencyClose && urgencyBanner) {
-    urgencyClose.addEventListener('click', () => {
-      urgencyBanner.style.maxHeight = urgencyBanner.offsetHeight + 'px';
-      urgencyBanner.style.overflow = 'hidden';
-      urgencyBanner.style.transition = 'max-height 0.4s ease, padding 0.4s ease';
-      setTimeout(() => {
-        urgencyBanner.style.maxHeight = '0';
-        urgencyBanner.style.padding = '0';
-      }, 10);
-    });
-  }
-
-  /* =========================================
-     0b. MASONRY FILTER SYSTEM
-     ========================================= */
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const pmCards = document.querySelectorAll('.pm-card');
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const filter = btn.dataset.filter;
-      pmCards.forEach(card => {
-        const cat = card.dataset.cat;
-        if (filter === 'all' || cat === filter) {
-          card.classList.remove('hide');
-          card.style.animation = 'fadeUp 0.4s ease forwards';
-        } else {
-          card.classList.add('hide');
-        }
-      });
-    });
-  });
-
-  /* =========================================
-     1. STICKY HEADER SCROLL EFFECT
-     ========================================= */
-  const header = document.getElementById('header');
-  const backToTop = document.getElementById('backToTop');
-
-  window.addEventListener('scroll', () => {
-    const scrollY = window.scrollY;
-    if (scrollY > 60) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
-    }
-    if (scrollY > 400) {
-      backToTop.classList.add('visible');
-    } else {
-      backToTop.classList.remove('visible');
-    }
-  }, { passive: true });
-
-  backToTop.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-
-  /* =========================================
-     2. MOBILE HAMBURGER MENU
-     ========================================= */
-  const hamburger = document.getElementById('hamburger');
-  const nav = document.getElementById('nav');
-
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    nav.classList.toggle('open');
-    document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
-  });
-
-  // Close nav when a link is clicked
-  nav.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('open');
-      nav.classList.remove('open');
-      document.body.style.overflow = '';
-    });
-  });
-
-  /* =========================================
-     3. ACTIVE NAV LINK ON SCROLL
-     ========================================= */
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-link');
-
-  const observerNav = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute('id');
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${id}`) {
-            link.classList.add('active');
-          }
-        });
-      }
-    });
-  }, { threshold: 0.35 });
-
-  sections.forEach(section => observerNav.observe(section));
-
-  /* =========================================
-     4. HERO SLIDESHOW
-     ========================================= */
-  const slides = document.querySelectorAll('.hero-slide');
-  const dots = document.querySelectorAll('.dot');
-  let currentSlide = 0;
-  let slideInterval;
-
-  function goToSlide(index) {
-    slides[currentSlide].classList.remove('active');
-    dots[currentSlide].classList.remove('active');
-    currentSlide = index;
-    slides[currentSlide].classList.add('active');
-    dots[currentSlide].classList.add('active');
-  }
-
-  function nextSlide() {
-    goToSlide((currentSlide + 1) % slides.length);
-  }
-
-  function startSlideshow() {
-    slideInterval = setInterval(nextSlide, 5000);
-  }
-
-  dots.forEach((dot, i) => {
-    dot.addEventListener('click', () => {
-      clearInterval(slideInterval);
-      goToSlide(i);
-      startSlideshow();
-    });
-  });
-
-  startSlideshow();
-
-  /* =========================================
-     5. ANIMATED STATS COUNTER
-     ========================================= */
-  function animateCounter(el, target, duration = 2000) {
-    let start = 0;
-    const step = target / (duration / 16);
-    const timer = setInterval(() => {
-      start += step;
-      if (start >= target) {
-        el.textContent = target;
-        clearInterval(timer);
-      } else {
-        el.textContent = Math.floor(start);
-      }
-    }, 16);
-  }
-
-  const statsSection = document.querySelector('.stats');
-  let statsAnimated = false;
-
-  const statsObserver = new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting && !statsAnimated) {
-      statsAnimated = true;
-      animateCounter(document.getElementById('stat-projects'), 200);
-      animateCounter(document.getElementById('stat-years'), 10);
-      animateCounter(document.getElementById('stat-clients'), 500);
-      animateCounter(document.getElementById('stat-team'), 50);
-    }
-  }, { threshold: 0.5 });
-
-  if (statsSection) statsObserver.observe(statsSection);
-
-  /* =========================================
-     6. PROJECTS TABS
-     ========================================= */
-  const tabBtns = document.querySelectorAll('.tab-btn');
-  const projectGrids = {
-    interior: document.getElementById('projects-interior'),
-    management: document.getElementById('projects-management'),
-    mep: document.getElementById('projects-mep'),
+  const H = window.HHG || {};
+  const esc = H.esc || (s => String(s || ''));
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const header = $('#header');
+  const company = () => (window.HHG && window.HHG.data && window.HHG.data.company) || {
+    phone1: '0912263618', zalo: '0912263618', leadEmail: 'haihoagroup@gmail.com', email: 'haihoagroup@gmail.com'
   };
 
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      tabBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const tab = btn.dataset.tab;
-      Object.keys(projectGrids).forEach(key => {
-        if (key === tab) {
-          projectGrids[key].classList.remove('hidden');
-          projectGrids[key].style.animation = 'none';
-          projectGrids[key].offsetHeight; // reflow
-          projectGrids[key].style.animation = 'fadeUp 0.5s ease forwards';
-        } else {
-          projectGrids[key].classList.add('hidden');
-        }
-      });
-    });
+  const scrollToEl = (el) => {
+    if (!el) return;
+    const offset = header ? header.offsetHeight + 8 : 80;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
+  };
+
+  /* ---------- 0. Urgency banner ---------- */
+  const urgencyBanner = $('#urgencyBanner');
+  if (sessionStorage.getItem('hhg_urgency_closed') && urgencyBanner) urgencyBanner.style.display = 'none';
+  $('#urgencyClose')?.addEventListener('click', () => {
+    urgencyBanner.style.display = 'none';
+    sessionStorage.setItem('hhg_urgency_closed', '1');
   });
 
-  /* =========================================
-     7. TESTIMONIALS SLIDER
-     ========================================= */
-  const track = document.getElementById('testimonialTrack');
-  const cards = track ? track.querySelectorAll('.testimonial-card') : [];
-  let tIndex = 0;
+  /* ---------- 1. Project filter (delegated, works after re-render) ---------- */
+  function applyFilter(filter) {
+    $$('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
+    $$('#projectsMasonry .pm-card').forEach(card => {
+      const show = filter === 'all' || card.dataset.cat === filter;
+      card.classList.toggle('hide', !show);
+      if (show) card.style.animation = 'fadeUp 0.4s ease forwards';
+    });
+  }
+  $('.filter-bar')?.addEventListener('click', e => {
+    const btn = e.target.closest('.filter-btn');
+    if (btn) applyFilter(btn.dataset.filter);
+  });
+  $$('[data-filter-link]').forEach(a => a.addEventListener('click', () => applyFilter(a.dataset.filterLink)));
 
+  /* ---------- 2. Sticky header + back to top ---------- */
+  const backToTop = $('#backToTop');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    header?.classList.toggle('scrolled', y > 60);
+    backToTop?.classList.toggle('visible', y > 400);
+  }, { passive: true });
+  backToTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ---------- 3. Mobile menu ---------- */
+  const hamburger = $('#hamburger');
+  const nav = $('#nav');
+  const closeNav = () => {
+    hamburger?.classList.remove('open'); nav?.classList.remove('open');
+    hamburger?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  };
+  hamburger?.addEventListener('click', () => {
+    const open = !nav.classList.contains('open');
+    hamburger.classList.toggle('open', open); nav.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeNav));
+
+  /* ---------- 4. Active nav link on scroll ---------- */
+  const navLinks = $$('.nav-link');
+  const observerNav = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const id = entry.target.id;
+      navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+    });
+  }, { threshold: 0.35 });
+  $$('section[id]').forEach(s => observerNav.observe(s));
+
+  /* ---------- 5. Hero slideshow (dynamic slides + lazy backgrounds) ---------- */
+  let currentSlide = 0, slideInterval;
+  const getSlides = () => $$('.hero-slide');
+  const getDots = () => $$('.hero-dots .dot');
+  const loadBg = (s) => { if (s && s.dataset.bg) { s.style.backgroundImage = `url('${s.dataset.bg}')`; delete s.dataset.bg; } };
+  window.addEventListener('load', () => getSlides().forEach(loadBg));
+  function goToSlide(i) {
+    const slides = getSlides(), dots = getDots();
+    if (!slides.length) return;
+    slides.forEach(s => s.classList.remove('active'));
+    dots.forEach(d => d.classList.remove('active'));
+    currentSlide = ((i % slides.length) + slides.length) % slides.length;
+    loadBg(slides[currentSlide]);
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide]?.classList.add('active');
+  }
+  const startSlideshow = () => {
+    clearInterval(slideInterval);
+    if (getSlides().length > 1) slideInterval = setInterval(() => goToSlide(currentSlide + 1), 5000);
+  };
+  $('.hero-dots')?.addEventListener('click', e => {
+    const dot = e.target.closest('.dot');
+    if (!dot) return;
+    goToSlide(parseInt(dot.dataset.slide, 10) || 0);
+    startSlideshow();
+  });
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) startSlideshow();
+  document.addEventListener('hhg:rendered', () => { currentSlide = 0; goToSlide(0); startSlideshow(); });
+
+  const heroEl = $('.hero');
+  if (heroEl) {
+    let sx = 0;
+    heroEl.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+    heroEl.addEventListener('touchend', e => {
+      const diff = sx - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) { goToSlide(currentSlide + (diff > 0 ? 1 : -1)); startSlideshow(); }
+    }, { passive: true });
+  }
+
+  /* ---------- 6. Stats counter (reads data-target at run time) ---------- */
+  function animateCounter(el, target, duration = 1800) {
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / duration);
+      el.textContent = Math.floor(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick); else el.textContent = target;
+    };
+    requestAnimationFrame(tick);
+  }
+  const statsSection = $('.stats');
+  if (statsSection) {
+    const so = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) return;
+      so.disconnect();
+      $$('.stat-item').forEach(item => {
+        const n = $('.stat-number', item);
+        if (n) animateCounter(n, parseInt(item.dataset.target, 10) || 0);
+      });
+    }, { threshold: 0.4 });
+    so.observe(statsSection);
+  }
+
+  /* ---------- 7. Testimonials slider ---------- */
+  const track = $('#testimonialTrack');
+  let tIndex = 0;
   function updateTestimonials() {
-    const card = cards[0];
-    if (!card) return;
-    const cardW = card.offsetWidth + 24;
-    const maxIndex = cards.length - Math.floor(track.parentElement.offsetWidth / cardW);
-    tIndex = Math.max(0, Math.min(tIndex, maxIndex));
+    if (!track) return;
+    const cards = track.querySelectorAll('.testimonial-card');
+    if (!cards.length) return;
+    const cardW = cards[0].offsetWidth + 24;
+    const visible = Math.max(1, Math.floor(track.parentElement.offsetWidth / cardW));
+    const maxIndex = Math.max(0, cards.length - visible);
+    if (tIndex > maxIndex) tIndex = 0;
+    if (tIndex < 0) tIndex = maxIndex;
     track.style.transform = `translateX(-${tIndex * cardW}px)`;
   }
-
-  document.getElementById('tNext')?.addEventListener('click', () => {
-    tIndex++;
-    updateTestimonials();
-  });
-
-  document.getElementById('tPrev')?.addEventListener('click', () => {
-    tIndex--;
-    updateTestimonials();
-  });
-
+  $('#tNext')?.addEventListener('click', () => { tIndex++; updateTestimonials(); });
+  $('#tPrev')?.addEventListener('click', () => { tIndex--; updateTestimonials(); });
   window.addEventListener('resize', updateTestimonials, { passive: true });
+  setInterval(() => { if (!document.hidden) { tIndex++; updateTestimonials(); } }, 7000);
 
-  /* =========================================
-     8. SCROLL REVEAL ANIMATIONS
-     ========================================= */
-  const revealEls = document.querySelectorAll(
-    '.service-card, .project-card, .invest-card, .testimonial-card, .stat-item, .process-step, .about-grid, .contact-grid, .feature-item'
-  );
-
-  revealEls.forEach((el, i) => {
-    el.classList.add('reveal');
-    if (i % 4 === 1) el.classList.add('reveal-delay-1');
-    else if (i % 4 === 2) el.classList.add('reveal-delay-2');
-    else if (i % 4 === 3) el.classList.add('reveal-delay-3');
-  });
-
-  const revealObserver = new IntersectionObserver((entries) => {
+  /* ---------- 8. Scroll reveal ---------- */
+  const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
-        revealObserver.unobserve(entry.target);
-      }
+      if (entry.isIntersecting) { entry.target.classList.add('revealed'); revealObserver.unobserve(entry.target); }
     });
   }, { threshold: 0.12 });
-
-  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-  /* =========================================
-     9. CONTACT FORM VALIDATION & SUBMIT
-     ========================================= */
-  const form = document.getElementById('contactForm');
-
-  if (form) {
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      let valid = true;
-
-      const nameInput = document.getElementById('name');
-      const phoneInput = document.getElementById('phone');
-      const nameError = document.getElementById('nameError');
-      const phoneError = document.getElementById('phoneError');
-
-      // Reset errors
-      [nameInput, phoneInput].forEach(el => el.classList.remove('error'));
-      [nameError, phoneError].forEach(el => el.classList.remove('show'));
-
-      // Validate name
-      if (!nameInput.value.trim() || nameInput.value.trim().length < 2) {
-        nameInput.classList.add('error');
-        nameError.classList.add('show');
-        valid = false;
-      }
-
-      // Validate phone
-      const phoneRe = /^(0|\+84)[0-9]{8,10}$/;
-      if (!phoneRe.test(phoneInput.value.replace(/\s/g, ''))) {
-        phoneInput.classList.add('error');
-        phoneError.classList.add('show');
-        valid = false;
-      }
-
-      if (!valid) return;
-
-      // Submit animation
-      const btn = document.getElementById('submitBtn');
-      const btnText = btn.querySelector('.btn-text');
-      const btnLoading = btn.querySelector('.btn-loading');
-      btn.disabled = true;
-      btnText.classList.add('hidden');
-      btnLoading.classList.remove('hidden');
-
-      // Simulate API call
-      await new Promise(r => setTimeout(r, 1500));
-
-      btn.disabled = false;
-      btnText.classList.remove('hidden');
-      btnLoading.classList.add('hidden');
-
-      document.getElementById('formSuccess').classList.remove('hidden');
-      form.reset();
-
-      setTimeout(() => {
-        document.getElementById('formSuccess').classList.add('hidden');
-      }, 6000);
-    });
+  function setupReveal() {
+    $$('.service-card, .invest-card, .testimonial-card, .stat-item, .process-step, .about-grid, .contact-grid, .feature-item, .svc-detail-grid, .faq-item')
+      .forEach((el, i) => {
+        if (el.classList.contains('reveal')) return;
+        el.classList.add('reveal');
+        if (i % 4) el.classList.add('reveal-delay-' + (i % 4));
+        revealObserver.observe(el);
+      });
   }
+  setupReveal();
+  document.addEventListener('hhg:rendered', () => { setupReveal(); updateTestimonials(); applyFilter('all'); });
 
-  /* =========================================
-     10. SMOOTH SCROLL FOR ANCHOR LINKS
-     ========================================= */
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', (e) => {
-      const href = a.getAttribute('href');
-      if (href === '#') return;
-      const target = document.querySelector(href);
-      if (target) {
-        e.preventDefault();
-        const offset = header ? header.offsetHeight + 8 : 80;
-        const top = target.getBoundingClientRect().top + window.scrollY - offset;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
-    });
+  /* ---------- 9. Smooth anchor scroll + service prefill ---------- */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const href = a.getAttribute('href');
+    if (href === '#' || a.hasAttribute('data-project-id') || a.hasAttribute('data-article-id')) return;
+    const target = document.querySelector(href);
+    if (!target) return;
+    e.preventDefault();
+    if (a.dataset.service) prefillForm(a.dataset.service);
+    scrollToEl(target);
   });
 
-  /* =========================================
-     11. PARTNER TICKER PAUSE ON HOVER
-     ========================================= */
-  const partnersTrack = document.getElementById('partnersTrack');
-  if (partnersTrack) {
-    partnersTrack.addEventListener('mouseenter', () => {
-      partnersTrack.style.animationPlayState = 'paused';
-    });
-    partnersTrack.addEventListener('mouseleave', () => {
-      partnersTrack.style.animationPlayState = 'running';
-    });
+  function prefillForm(service, message) {
+    const sel = $('#service');
+    if (sel && service) {
+      const opt = Array.from(sel.options).find(o => o.text.toLowerCase().includes(service.toLowerCase()));
+      if (opt) sel.value = opt.value || opt.text;
+    }
+    const msg = $('#message');
+    if (msg && message && !msg.value.includes(message)) msg.value = message + (msg.value ? '\n' + msg.value : '');
   }
 
-  /* =========================================
-     12. TOUCH SWIPE FOR HERO SLIDES
-     ========================================= */
-  const heroEl = document.querySelector('.hero');
-  if (heroEl) {
-    let touchStartX = 0;
-    heroEl.addEventListener('touchstart', e => {
-      touchStartX = e.touches[0].clientX;
-    }, { passive: true });
-    heroEl.addEventListener('touchend', e => {
-      const diff = touchStartX - e.changedTouches[0].clientX;
-      if (Math.abs(diff) > 50) {
-        clearInterval(slideInterval);
-        if (diff > 0) {
-          goToSlide((currentSlide + 1) % slides.length);
-        } else {
-          goToSlide((currentSlide - 1 + slides.length) % slides.length);
-        }
-        startSlideshow();
+  /* ---------- 10. Lead submission (FormSubmit – no backend needed) ---------- */
+  async function sendLead(fields) {
+    const c = company();
+    const to = c.leadEmail || c.email;
+    if (!to) throw new Error('no-email');
+    const res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(Object.assign({
+        _subject: '🔔 Khách hàng mới từ website HHG – ' + (fields['Họ tên'] || ''),
+        _template: 'table',
+        'Trang': location.href,
+        'Thời gian': new Date().toLocaleString('vi-VN')
+      }, fields))
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || String(json.success) === 'false') throw new Error(json.message || 'HTTP ' + res.status);
+    try { localStorage.setItem('hhg_lead_sent', Date.now()); } catch (e) {}
+    if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead');
+    if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
+    return json;
+  }
+  const phoneOk = (v) => /^(0|\+84)\d{8,10}$/.test(String(v).replace(/[\s.\-]/g, ''));
+
+  const form = $('#contactForm');
+  if (form) {
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const nameInput = $('#name'), phoneInput = $('#phone');
+      const nameError = $('#nameError'), phoneError = $('#phoneError');
+      [nameInput, phoneInput].forEach(el => el.classList.remove('error'));
+      [nameError, phoneError].forEach(el => el.classList.remove('show'));
+      let valid = true;
+      if (nameInput.value.trim().length < 2) { nameInput.classList.add('error'); nameError.classList.add('show'); valid = false; }
+      if (!phoneOk(phoneInput.value)) { phoneInput.classList.add('error'); phoneError.classList.add('show'); valid = false; }
+      if (!valid) { (nameInput.classList.contains('error') ? nameInput : phoneInput).focus(); return; }
+      if (form._honey && form._honey.value) return; // bot
+
+      const btn = $('#submitBtn');
+      btn.disabled = true;
+      btn.querySelector('.btn-text').classList.add('hidden');
+      btn.querySelector('.btn-loading').classList.remove('hidden');
+      $('#formFail').classList.add('hidden');
+      try {
+        await sendLead({
+          'Họ tên': nameInput.value.trim(),
+          'Điện thoại': phoneInput.value.trim(),
+          'Dịch vụ': $('#service').value || '(chưa chọn)',
+          'Diện tích': $('#area').value || '',
+          'Yêu cầu': $('#message').value || ''
+        });
+        $('#formSuccess').classList.remove('hidden');
+        form.reset();
+        setTimeout(() => $('#formSuccess').classList.add('hidden'), 8000);
+      } catch (err) {
+        console.warn('Lead send failed:', err);
+        $('#formFail').classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.querySelector('.btn-text').classList.remove('hidden');
+        btn.querySelector('.btn-loading').classList.add('hidden');
       }
-    }, { passive: true });
+    });
   }
 
+  /* ---------- 11. Detail modal: projects & articles ---------- */
+  const modal = $('#detailModal');
+  let modalList = [], modalIndex = -1, lastFocus = null;
+
+  function projectFromCard(card) {
+    const id = card.dataset.projectId;
+    const data = window.HHG && window.HHG.data;
+    const p = data && data.projects ? data.projects.find(x => String(x.id) === String(id)) : null;
+    if (p) return p;
+    return {
+      id, name: $('.pm-title', card)?.textContent || '',
+      type: $('.pm-cat', card)?.textContent || '',
+      loc: ($('.pm-loc', card)?.textContent || '').replace('📍', '').trim(),
+      img: $('.pm-img', card)?.getAttribute('src') || '', desc: ''
+    };
+  }
+
+  function openModal() {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    requestAnimationFrame(() => modal.classList.add('open'));
+    document.body.style.overflow = 'hidden';
+    $('.dm-close', modal).focus();
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(() => { modal.hidden = true; }, 250);
+    lastFocus && lastFocus.focus && lastFocus.focus();
+  }
+
+  function showProject(i) {
+    const cards = modalList;
+    if (!cards.length) return;
+    modalIndex = (i + cards.length) % cards.length;
+    const p = projectFromCard(cards[modalIndex]);
+    const c = company();
+    const fix = H.fixImg || (s => s);
+    const norm = (item) => typeof item === 'string'
+      ? { src: fix(item), caption: '' }
+      : { src: fix(item && item.src), caption: (item && item.caption) || '' };
+    const photos = [{ src: fix(p.img), caption: 'Ảnh đại diện' }]
+      .concat(Array.isArray(p.gallery) ? p.gallery.map(norm) : [])
+      .filter(x => x.src);
+
+    let photoIdx = 0;
+    const mainImg = $('#dmImg');
+    const panel = $('.dm-panel', modal);
+    panel.classList.add('dm-album-layout');
+
+    // Photo counter & caption overlay on main photo
+    let photoBar = $('#dmPhotoBar');
+    if (!photoBar) {
+      photoBar = document.createElement('div');
+      photoBar.id = 'dmPhotoBar';
+      photoBar.className = 'dm-photo-bar';
+      $('.dm-media', modal).appendChild(photoBar);
+    }
+
+    // Full album grid inside modal body
+    let albumSection = $('#dmAlbumSection');
+    if (!albumSection) {
+      albumSection = document.createElement('div');
+      albumSection.id = 'dmAlbumSection';
+      albumSection.className = 'dm-album-section';
+      $('.dm-body', modal).appendChild(albumSection);
+    }
+
+    function setPhoto(idx) {
+      photoIdx = (idx + photos.length) % photos.length;
+      const cur = photos[photoIdx];
+      mainImg.src = cur.src;
+      mainImg.alt = cur.caption ? `${p.name} – ${cur.caption}` : p.name;
+      photoBar.innerHTML =
+        `<span class="dm-photo-cap">${esc(cur.caption || p.name)}</span>` +
+        `<span class="dm-photo-num">📷 ${photoIdx + 1} / ${photos.length}</span>`;
+      $$('.dm-album-card', albumSection).forEach((el, k) => el.classList.toggle('active', k === photoIdx));
+    }
+
+    // Prev / Next buttons inside the project's own photo gallery (or next project if only 1 photo)
+    const prevBtn = $('#dmPrev'), nextBtn = $('#dmNext');
+    prevBtn.hidden = nextBtn.hidden = photos.length < 2 && cards.length < 2;
+    prevBtn.onclick = () => photos.length > 1 ? setPhoto(photoIdx - 1) : showProject(modalIndex - 1);
+    nextBtn.onclick = () => photos.length > 1 ? setPhoto(photoIdx + 1) : showProject(modalIndex + 1);
+
+    $('#dmCat').textContent = p.type || '';
+    $('#dmTitle').textContent = p.name;
+    $('#dmMeta').textContent = '📍 ' + (p.loc || '') + `   •   📷 ${photos.length} ảnh công trình`;
+    const desc = p.desc && p.desc.trim()
+      ? p.desc
+      : `Công trình "${p.name}" do HHG tư vấn thiết kế và thi công trọn gói: từ khảo sát hiện trạng, lên phương án 3D, sản xuất đồ gỗ tại xưởng đến lắp đặt hoàn thiện và bàn giao.\n\nBạn muốn một không gian tương tự? Gửi diện tích và phong cách mong muốn – HHG báo giá chi tiết trong 24h, miễn phí.`;
+    $('#dmText').innerHTML = esc(desc).split(/\n{2,}/).map(t => '<p>' + t.replace(/\n/g, '<br>') + '</p>').join('');
+    const zalo = (H.zaloUrl && H.zaloUrl(c.zalo || c.phone1)) || '#';
+    const adminEdit = (H.isAdmin && H.isAdmin())
+      ? `<a href="admin/dashboard.html#edit-project-${esc(p.id)}" class="btn btn-ghost">✏️ Sửa / Thêm ảnh</a>`
+      : '';
+    $('#dmActions').innerHTML =
+      `<a href="#contact" class="btn btn-primary" data-quote="${esc(p.name)}">Nhận báo giá công trình tương tự</a>` +
+      `<a href="${esc(zalo)}" target="_blank" rel="noopener" class="btn btn-zalo">💬 Chat Zalo</a>` +
+      `<a href="tel:${esc((H.digits || (x => x))(c.phone1))}" class="btn btn-ghost">📞 ${esc((H.fmtPhone || (x => x))(c.phone1))}</a>` +
+      adminEdit;
+
+    // Render ALL photos of this project in a full grid
+    if (photos.length > 1) {
+      albumSection.hidden = false;
+      albumSection.innerHTML =
+        `<div class="dm-album-head"><h4>🖼️ Toàn bộ hình ảnh công trình (${photos.length} ảnh)</h4><span>Bấm vào ảnh để phóng to phía trên</span></div>` +
+        `<div class="dm-album-grid">` +
+        photos.map((ph, idx) =>
+          `<button type="button" class="dm-album-card${idx === 0 ? ' active' : ''}" data-idx="${idx}">` +
+          `<img src="${esc(ph.src)}" alt="${esc(ph.caption || p.name)}" loading="lazy" />` +
+          (ph.caption ? `<span class="dm-album-cap">${esc(ph.caption)}</span>` : '') +
+          `</button>`
+        ).join('') +
+        `</div>`;
+      albumSection.onclick = ev => {
+        const b = ev.target.closest('.dm-album-card');
+        if (!b) return;
+        setPhoto(parseInt(b.dataset.idx, 10));
+        panel.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+    } else {
+      albumSection.hidden = true;
+      albumSection.innerHTML = '';
+    }
+
+    // Remove old thumbs strip if present
+    const oldThumbs = $('#dmThumbs');
+    if (oldThumbs) oldThumbs.remove();
+
+    setPhoto(0);
+    panel.scrollTop = 0;
+    modal.classList.remove('is-article');
+  }
+
+  function showArticle(id) {
+    const data = window.HHG && window.HHG.data;
+    const a = data && data.articles ? data.articles.find(x => String(x.id) === String(id)) : null;
+    if (!a) { scrollToEl($('#contact')); return false; }
+    const fix = H.fixImg || (s => s);
+    $('#dmImg').src = fix(a.img); $('#dmImg').alt = a.title;
+    $('#dmCat').textContent = a.tag || 'Tư Vấn';
+    $('#dmTitle').textContent = a.title;
+    const d = new Date(a.date);
+    $('#dmMeta').textContent = '🗓 ' + (isNaN(d) ? a.date : d.toLocaleDateString('vi-VN'));
+    const body = a.content || a.excerpt || '';
+    $('#dmText').innerHTML = esc(body).split(/\n{2,}/).map(t => '<p>' + t.replace(/\n/g, '<br>') + '</p>').join('');
+    $('#dmActions').innerHTML = `<a href="#contact" class="btn btn-primary" data-quote="Tư vấn: ${esc(a.title)}" data-service-pick="Tư vấn đầu tư">Đặt lịch tư vấn miễn phí</a>`;
+    $('#dmPrev').hidden = $('#dmNext').hidden = true;
+    modal.classList.add('is-article');
+    return true;
+  }
+
+  document.addEventListener('click', e => {
+    const card = e.target.closest('#projectsMasonry .pm-card');
+    const link = e.target.closest('a[data-project-id]');
+    const art = e.target.closest('[data-article-id]');
+    if (card || link) {
+      e.preventDefault();
+      const id = (card || link).dataset.projectId;
+      modalList = $$('#projectsMasonry .pm-card').filter(c => !c.classList.contains('hide'));
+      let idx = modalList.findIndex(c => c.dataset.projectId === String(id));
+      if (idx < 0) { modalList = $$('#projectsMasonry .pm-card'); idx = modalList.findIndex(c => c.dataset.projectId === String(id)); }
+      if (idx < 0) return;
+      showProject(idx); openModal();
+    } else if (art) {
+      e.preventDefault();
+      if (showArticle(art.dataset.articleId)) openModal();
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.matches && e.target.matches('#projectsMasonry .pm-card')) { e.preventDefault(); e.target.click(); }
+    if (!modal.hidden) {
+      if (e.key === 'Escape') closeModal();
+      if (!modal.classList.contains('is-article')) {
+        if (e.key === 'ArrowRight') showProject(modalIndex + 1);
+        if (e.key === 'ArrowLeft') showProject(modalIndex - 1);
+      }
+    }
+  });
+  modal?.addEventListener('click', e => {
+    if (e.target.closest('[data-close]')) { closeModal(); return; }
+    const q = e.target.closest('[data-quote]');
+    if (q) {
+      e.preventDefault();
+      closeModal();
+      const name = q.dataset.quote;
+      prefillForm(q.dataset.servicePick || '', name.startsWith('Tư vấn:') ? name : 'Tôi quan tâm công trình: ' + name);
+      setTimeout(() => { scrollToEl($('#contact')); setTimeout(() => $('#name')?.focus({ preventScroll: true }), 600); }, 260);
+    }
+  });
+  // Navigation arrows are bound inside showProject so they step through photos of the current project
+
+  /* ---------- 12. Lead popup (once every 3 days, after engagement) ---------- */
+  const popup = $('#leadPopup');
+  const POP_KEY = 'hhg_popup_seen';
+  const canPopup = () => {
+    try {
+      if (localStorage.getItem('hhg_lead_sent')) return false;
+      const seen = +localStorage.getItem(POP_KEY) || 0;
+      return Date.now() - seen > 3 * 24 * 3600 * 1000;
+    } catch (e) { return false; }
+  };
+  let popupShown = false;
+  function showPopup() {
+    if (popupShown || !popup || !canPopup() || !modal.hidden) return;
+    popupShown = true;
+    try { localStorage.setItem(POP_KEY, Date.now()); } catch (e) {}
+    popup.hidden = false;
+    requestAnimationFrame(() => popup.classList.add('open'));
+  }
+  function hidePopup() { popup.classList.remove('open'); setTimeout(() => { popup.hidden = true; }, 250); }
+  if (popup && canPopup()) {
+    setTimeout(showPopup, 45000);
+    const onScroll = () => {
+      const pct = (window.scrollY + innerHeight) / document.documentElement.scrollHeight;
+      if (pct > 0.65) { window.removeEventListener('scroll', onScroll); setTimeout(showPopup, 1500); }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('mouseout', e => { if (!e.relatedTarget && e.clientY < 5) showPopup(); });
+  }
+  popup?.addEventListener('click', e => { if (e.target.closest('[data-close-lead]')) hidePopup(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && popup && !popup.hidden) hidePopup(); });
+  $('#leadPopupForm')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, msg = $('.lp-msg', f), btn = $('button', f);
+    if (f._honey.value) return;
+    if (f.name.value.trim().length < 2) { msg.textContent = 'Vui lòng nhập họ tên.'; f.name.focus(); return; }
+    if (!phoneOk(f.phone.value)) { msg.textContent = 'Số điện thoại chưa đúng.'; f.phone.focus(); return; }
+    btn.disabled = true; msg.textContent = 'Đang gửi...';
+    try {
+      await sendLead({ 'Họ tên': f.name.value.trim(), 'Điện thoại': f.phone.value.trim(), 'Nguồn': 'Popup ưu đãi' });
+      msg.textContent = '✅ Đã nhận! Chúng tôi sẽ gọi lại sớm nhất.';
+      f.reset(); setTimeout(hidePopup, 2500);
+    } catch (err) {
+      msg.innerHTML = '⚠️ Chưa gửi được – vui lòng gọi <a href="tel:' + esc((H.digits || (x => x))(company().phone1)) + '">' + esc((H.fmtPhone || (x => x))(company().phone1)) + '</a>.';
+    } finally { btn.disabled = false; }
+  });
+
+  /* ---------- 13. Partner ticker pause on hover ---------- */
+  const partnersTrack = $('#partnersTrack');
+  partnersTrack?.addEventListener('mouseenter', () => { partnersTrack.style.animationPlayState = 'paused'; });
+  partnersTrack?.addEventListener('mouseleave', () => { partnersTrack.style.animationPlayState = 'running'; });
 });

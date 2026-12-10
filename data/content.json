@@ -1,0 +1,1067 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-10T13:24:53.946Z",
+  "company": {
+    "name": "Công Ty Cổ Phần Hài Hòa Việt Nam",
+    "website": "www.haihoavn.com",
+    "phone1": "0912263618",
+    "phone2": "0916868811",
+    "email": "haihoagroup@gmail.com",
+    "leadEmail": "haihoagroup@gmail.com",
+    "zalo": "0912263618",
+    "facebook": "",
+    "youtube": "",
+    "address": "Số 23 ngõ 1, phố Long Biên 2, Hà Nội",
+    "factory": "Hữu Bằng, Thạch Thất, Hà Nội",
+    "slogan": "Uy tín – Sáng tạo – Tận tâm",
+    "desc": "Công ty CP Hài Hòa Việt Nam là đơn vị thiết kế và thi công nội thất uy tín hàng đầu tại Hà Nội."
+  },
+  "hero": {
+    "eyebrow": "Uy Tín · Sáng Tạo · Tận Tâm",
+    "title": "THI CÔNG NỘI THẤT",
+    "accent": "CAO CẤP",
+    "subtitle": "Vật liệu chính hãng – Thi công chuyên nghiệp – Bảo hành dài hạn",
+    "btn1": "Xem Dự Án",
+    "btn2": "Nhận Báo Giá Miễn Phí",
+    "trust": [
+      "Khảo sát & tư vấn miễn phí",
+      "Báo giá chi tiết trong 24h",
+      "Xưởng sản xuất riêng – giá tận gốc"
+    ],
+    "slides": [
+      "images/hero_interior.jpg",
+      "images/project_livingroom.jpg",
+      "images/project_bedroom.jpg"
+    ],
+    "urgencyText": "Tư vấn thiết kế MIỄN PHÍ + Chiết khấu 5% cho hợp đồng ký trong tháng {thang}!",
+    "urgencyCta": "Nhận Ưu Đãi Ngay",
+    "urgencyShow": true
+  },
+  "about": {
+    "show": true,
+    "eyebrow": "Về Chúng Tôi",
+    "title": "CÔNG TY CP",
+    "accent": "HÀI HÒA VIỆT NAM",
+    "img": "images/project_livingroom.jpg",
+    "badgeNum": "10+",
+    "badgeText": "Năm Kinh Nghiệm",
+    "paragraphs": [
+      "HHG khởi nguồn từ những kiến trúc sư tâm huyết, sau nhiều năm đi vào xây dựng và phát triển, chúng tôi đã trở thành một đơn vị đáng tin cậy trong việc tư vấn – thiết kế – thi công kiến trúc và nội thất tại Việt Nam.",
+      "Với đội ngũ kiến trúc sư dày dặn kinh nghiệm và đầy tính sáng tạo, chúng tôi đã thiết kế những công trình đẳng cấp như biệt thự sang trọng, căn hộ cao cấp, nhà phố hiện đại… đáp ứng yêu cầu của cả những khách hàng khó tính nhất."
+    ],
+    "features": [
+      {
+        "title": "Thiết kế sáng tạo",
+        "desc": "Phong cách hiện đại, tối ưu công năng sử dụng"
+      },
+      {
+        "title": "Xưởng sản xuất riêng",
+        "desc": "Chủ động vật liệu, tiến độ – giá tận gốc không qua trung gian"
+      },
+      {
+        "title": "Bảo hành dài hạn",
+        "desc": "Cam kết chất lượng sau khi bàn giao công trình"
+      }
+    ],
+    "ctaText": "Liên Hệ Tư Vấn"
+  },
+  "management": {
+    "show": true,
+    "eyebrow": "Dịch Vụ",
+    "title": "TƯ VẤN",
+    "accent": "QUẢN LÝ DỰ ÁN",
+    "desc": "HHG thay mặt chủ đầu tư kiểm soát toàn bộ vòng đời dự án – từ lập kế hoạch, lựa chọn nhà thầu đến nghiệm thu bàn giao – giúp bạn yên tâm về chất lượng mà không tốn thời gian giám sát.",
+    "img": "images/mgmt_rr1_1796908687707.jpg",
+    "chip": "📋 Đúng tiến độ – Đúng ngân sách",
+    "items": [
+      {
+        "title": "Lập kế hoạch & dự toán",
+        "desc": "chi tiết, kiểm soát phát sinh"
+      },
+      {
+        "title": "Đấu thầu, lựa chọn nhà thầu",
+        "desc": "minh bạch, đúng năng lực"
+      },
+      {
+        "title": "Giám sát chất lượng",
+        "desc": "hằng ngày, báo cáo tiến độ định kỳ"
+      },
+      {
+        "title": "Nghiệm thu & hồ sơ hoàn công",
+        "desc": "đầy đủ theo quy định"
+      }
+    ],
+    "ctaText": "Tư Vấn Dự Án Của Tôi",
+    "callText": "📞 Gọi Chuyên Gia"
+  },
+  "mep": {
+    "show": true,
+    "eyebrow": "Dịch Vụ",
+    "title": "THI CÔNG",
+    "accent": "CƠ ĐIỆN ME",
+    "desc": "Hệ thống cơ điện là \"mạch máu\" của công trình. HHG thiết kế và thi công đồng bộ MEP cho căn hộ, văn phòng, nhà hàng, showroom – vận hành ổn định, tiết kiệm năng lượng.",
+    "img": "images/project_mep.jpg",
+    "chip": "⚡ Chuẩn kỹ thuật – An toàn PCCC",
+    "items": [
+      {
+        "icon": "💡",
+        "title": "Hệ thống điện",
+        "desc": "Điện động lực, chiếu sáng, điện nhẹ, camera"
+      },
+      {
+        "icon": "🚿",
+        "title": "Cấp thoát nước",
+        "desc": "Cấp nước nóng lạnh, thoát nước, xử lý nước"
+      },
+      {
+        "icon": "❄️",
+        "title": "Điều hòa – Thông gió",
+        "desc": "VRV/VRF, hệ thống cấp gió tươi, hút mùi"
+      },
+      {
+        "icon": "🧯",
+        "title": "PCCC",
+        "desc": "Báo cháy, chữa cháy, hồ sơ thẩm duyệt"
+      }
+    ],
+    "ctaText": "Nhận Báo Giá ME"
+  },
+  "stats": {
+    "projects": 200,
+    "projectsLabel": "Dự Án Hoàn Thành",
+    "years": 10,
+    "yearsLabel": "Năm Kinh Nghiệm",
+    "clients": 500,
+    "clientsLabel": "Khách Hàng Hài Lòng",
+    "team": 50,
+    "teamLabel": "Chuyên Gia Thiết Kế"
+  },
+  "services": [
+    {
+      "id": 1,
+      "title": "Thi Công Nội Thất",
+      "desc": "Thi công nội thất cao cấp cho căn hộ, biệt thự, nhà phố với vật liệu chính hãng và đội ngũ thi công chuyên nghiệp.",
+      "link": "#projects",
+      "linkText": "Xem dự án"
+    },
+    {
+      "id": 2,
+      "title": "Tư Vấn Quản Lý Dự Án",
+      "desc": "Tư vấn và quản lý dự án xây dựng toàn diện, đảm bảo tiến độ, chất lượng và tối ưu chi phí cho chủ đầu tư.",
+      "link": "#management",
+      "linkText": "Tìm hiểu thêm"
+    },
+    {
+      "id": 3,
+      "title": "Thi Công Cơ Điện ME",
+      "desc": "Thiết kế và thi công hệ thống cơ điện MEP (điện, nước, HVAC, PCCC) theo tiêu chuẩn kỹ thuật cao nhất.",
+      "link": "#mep",
+      "linkText": "Tìm hiểu thêm"
+    }
+  ],
+  "projects": [
+    {
+      "id": 22,
+      "name": "căn hộ cao cấp Tại Time City",
+      "cat": "can-ho",
+      "type": "Căn Hộ",
+      "loc": "Hà Nội",
+      "desc": "từ căn 2 phòng ngủ biến thành 3 phòng ngủ sang trọng và cao cấp",
+      "badge": "",
+      "img": "images/hero_interior.jpg",
+      "gallery": [],
+      "size": "",
+      "status": "active"
+    },
+    {
+      "id": 1,
+      "name": "Căn hộ tại Golden Park Dương Đình Nghệ",
+      "cat": "can-ho",
+      "type": "Căn Hộ Cao Cấp",
+      "loc": "Cầu Giấy, Hà Nội",
+      "img": "images/5-1-922x1024_1796904149974.jpg",
+      "badge": "",
+      "size": "",
+      "status": "active",
+      "desc": "",
+      "gallery": [
+        {
+          "src": "images/1-1-1024x575_1796904117515.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/2-1-828x1024_1796904117803.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/3-1-922x1024_1796904117858.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/4-922x1024_1796904117949.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/5-1-922x1024_1796904117997.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/6-797x1024_1796904118078.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/7-922x1024_1796904118167.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/8-922x1024_1796904118214.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/13_-p-master-1-1024x576_1796904118281.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/14_-p-master-2-1-1024x907_1796904118326.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/15_-p-master-1-1024x576_1796904118398.jpg",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Căn hộ chung cư AMBER RIVERSIDE",
+      "cat": "can-ho",
+      "type": "Chung Cư",
+      "loc": "Hoàng Mai, Hà Nội",
+      "img": "images/06-18-2020_MR-THAI-INTERIOR_d9276f8d1834_1796904196956.jpg",
+      "badge": "",
+      "size": "pm-tall",
+      "status": "active",
+      "desc": "",
+      "gallery": [
+        {
+          "src": "images/06-18-2020_MR-THAI-INTERIOR_d9276f8d1834_1796904202108.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/06-18-2020_MR-THAI-INTERIOR_d9276f8d1834_1796904202266.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/06-18-2020_MR-THAI-INTERIOR_d9276f8d1834_1796904202417.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/06-18-2020_MR-THAI-INTERIOR_d9276f8d1834_1796904202498.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/06-18-2020_MR-THAI-INTERIOR_d9276f8d1834_1796904202542.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/06-18-2020_MR-THAI-INTERIOR_d9276f8d1834_1796904202577.jpg",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Nội thất tại Vinhomes Riverside The Harmony",
+      "cat": "biet-thu",
+      "type": "Biệt Thự",
+      "loc": "Long Biên, Hà Nội",
+      "img": "images/96d901c50ffbf1a5a8ea-1009x1024_1796908056496.jpg",
+      "badge": "",
+      "size": "",
+      "status": "active",
+      "desc": "",
+      "gallery": [
+        {
+          "src": "images/1f997ed55730a96ef021-1024x1024_1796908063884.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/3fdee3d0edee13b04aff-922x1024_1796908064112.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/9ea3a5b0ab8e55d00c9f-1024x576_1796908064177.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/24bc5e8f50b1aeeff7a0-970x1024_1796908064287.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/96d901c50ffbf1a5a8ea-1009x1024_1796908064350.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/387ce649e87716294f66-993x1024_1796908064409.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/0065367b3845c61b9f54-922x1024_1796908064470.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/a5feafefa1d15f8f06c0-922x1024_1796908064543.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/ab3761206f1e9140c80f-922x1024_1796908064602.jpg",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Căn hộ tại chung cư SUNSHINE GARDEN",
+      "cat": "can-ho",
+      "type": "Chung Cư",
+      "loc": "Hai Bà Trưng, Hà Nội",
+      "img": "images/345b789c5521a57ffc30-1024x926_1796908087540.jpg",
+      "badge": "",
+      "size": "",
+      "status": "active",
+      "desc": "",
+      "gallery": [
+        {
+          "src": "images/0bcd6c0a41b7b1e9e8a6-1024x640_1796908092455.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/3a387dfc5041a01ff950-1024x640_1796908092727.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/96b071745cc9ac97f5d8-1024x462_1796908092833.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/196d53aa7e178e49d706-1024x626_1796908092926.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/345b789c5521a57ffc30-1024x926_1796908092991.jpg",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Căn hộ tại khu Centerpoint, Cầu Giấy",
+      "cat": "can-ho",
+      "type": "Căn Hộ Cao Cấp",
+      "loc": "Cầu Giấy, Hà Nội",
+      "img": "images/PK1-1-1024x640_1796908119088.jpg",
+      "badge": "Nổi Bật",
+      "size": "pm-featured",
+      "status": "active",
+      "desc": "",
+      "gallery": [
+        {
+          "src": "images/2-4-1024x1024_1796908140306.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/3-3-1024x1024_1796908140550.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/fa24f46af8561e084747-1024x1024_1796908140609.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/IMG_20191105_080157-1024x1024_1796908140665.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/PK0-1-1024x1024_1796908140721.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/PK1-1-1024x640_1796908140758.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/PK2-1-1024x332_1796908140786.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/PN-b_-1-1024x1024_1796908140838.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/P-th_-1-1-1024x928_1796908140892.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/P-th_-vien-1-1-1024x768_1796908140932.jpg",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Căn hộ tại khu Vinhome Gardenia, Mỹ Đình",
+      "cat": "can-ho",
+      "type": "Căn Hộ",
+      "loc": "Nam Từ Liêm, Hà Nội",
+      "img": "images/1-1_1796908193030.jpg",
+      "badge": "",
+      "size": "",
+      "status": "active",
+      "desc": "",
+      "gallery": [
+        {
+          "src": "images/1-1_1796908203658.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/2-1_1796908203728.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/3-1_1796908203880.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/MASTER-PA1-870x1024_1796908204098.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/PNGU-CON-2-1024x823_1796908204165.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/sua-dao-bep-1024x768_1796908204281.jpg",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Căn hộ tại khu Tân Hoàng Minh D'. LE ROI SOLEIL",
+      "cat": "can-ho",
+      "type": "Siêu Cao Cấp",
+      "loc": "Hồ Tây, Hà Nội",
+      "img": "images/54255071_10211579530438823_6031911542914_1796908222345.jpg",
+      "badge": "Penthouse",
+      "size": "pm-tall",
+      "status": "active",
+      "desc": "",
+      "gallery": [
+        {
+          "src": "images/54255071_10211579530438823_6031911542914_1796908229571.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/54258133_10211579531598852_6909168156539_1796908229864.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/54258163_10211579531198842_7563425528376_1796908229951.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/54377087_10211579530678829_6857271396687_1796908230035.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/54430469_10211579530958836_5149189570520_1796908230091.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/54436334_10211579531918860_7359451819182_1796908230142.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/54798611_10211584528203764_4712705955626_1796908230198.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/54799371_10211611218871014_4468267937903_1796908230245.jpg",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Căn hộ cao cấp tại Tòa Center Point",
+      "cat": "can-ho",
+      "type": "Căn Hộ Cao Cấp",
+      "loc": "Cầu Giấy, Hà Nội",
+      "img": "images/77cdbea69a3b7e65272a-1024x682_1796908252133.jpg",
+      "badge": "",
+      "size": "",
+      "status": "active",
+      "desc": "",
+      "gallery": [
+        {
+          "src": "images/0ed4678e4313a74dfe02-1-1024x1024_1796908258438.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/1c60ceb0eb2d0f73563c-1-819x1024_1796908258659.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/05a3bc7f99e27dbc24f3-1-1024x768_1796908258842.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/77cdbea69a3b7e65272a-1024x682_1796908258986.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/078c5a4a7fd79b89c2c6-1024x1024_1796908259055.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/86e35b387ea59afbc3b4-1-1024x1024_1796908259106.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/979bdc72f9ef1db144fe-1024x1024_1796908259159.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/aca50fc92b54cf0a9645-1-1024x1024_1796908259232.jpg",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Công trình tại 273 Đội Cấn – Ba Đình – Hà Nội",
+      "cat": "van-phong",
+      "type": "Văn Phòng",
+      "loc": "Ba Đình, Hà Nội",
+      "img": "images/P_-khach_5-1024x856_1796908281980.jpg",
+      "badge": "",
+      "size": "",
+      "status": "active",
+      "desc": "",
+      "gallery": [
+        {
+          "src": "images/P_-khach_2-1024x766_1796908286719.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/P_-khach_3-1024x614_1796908286894.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/P_-khach_4-1024x768_1796908287061.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/P_-khach_5-1024x856_1796908287134.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/P_-khach_6-1024x768_1796908287186.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/P_-khach-1024x594_1796908287227.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/wc_-khach-951x1024_1796908287280.jpg",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Căn hộ tại Hoàng Thành Tower – 114 Mai Hắc Đế",
+      "cat": "can-ho",
+      "type": "Căn Hộ",
+      "loc": "Hai Bà Trưng, Hà Nội",
+      "img": "images/c462adefbcaa5bf402bb-1024x753_1796908307695.jpg",
+      "badge": "",
+      "size": "",
+      "status": "active",
+      "desc": "",
+      "gallery": [
+        {
+          "src": "images/8a7eba53c4e620b879f7-1024x704_1796908312453.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/584968b21b0aff54a61b-1024x435_1796908312886.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/c462adefbcaa5bf402bb-1024x753_1796908312993.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/dda6a059d3e137bf6ef0-1024x768_1796908313113.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/f88a8253c2e626b87ff7-1024x883_1796908313213.jpg",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Tòa nhà Văn phòng và căn hộ cho thuê đường Trần Đăng Ninh",
+      "cat": "van-phong",
+      "type": "Văn Phòng & Căn Hộ",
+      "loc": "Cầu Giấy, Hà Nội",
+      "img": "images/33_1796908333131.jpg",
+      "badge": "",
+      "size": "pm-tall",
+      "status": "active",
+      "desc": "",
+      "gallery": [
+        {
+          "src": "images/1_1796908339847.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/2_1796908340032.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/3_1796908340144.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/7_1796908340365.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/8_1796908340552.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/10_1796908340635.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/12_1796908340692.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/33_1796908340720.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/48270600_10211050611816188_4509891780228_1796908340759.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/48359884_10211050612256199_9113821676130_1796908340793.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/48403512_10211092585465503_2859361021179_1796908340862.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/48981192_10211133154359700_5360315559902_1796908340913.jpg",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Căn hộ tại khu Thăng Long Garden Hai Bà Trưng",
+      "cat": "can-ho",
+      "type": "Căn Hộ",
+      "loc": "Hai Bà Trưng, Hà Nội",
+      "img": "images/11a88c4259eebab0e3ff-1024x621_1796908363471.jpg",
+      "badge": "",
+      "size": "",
+      "status": "active",
+      "desc": "",
+      "gallery": [
+        {
+          "src": "images/2f013ee0eb4c0812515d-1024x640_1796908368321.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/05f075550bffe8a1b1ee-896x1024_1796908368606.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/6a9fcb2b1e87fdd9a496-1024x671_1796908368713.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/11a88c4259eebab0e3ff-1024x621_1796908368765.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/38d4840551a9b2f7ebb8-832x1024_1796908368814.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/34623d6df2dc118248cd-1024x591_1796908368851.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/daf0beff714e9210cb5f-1024x591_1796908368886.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/e24e252e2b9fc8c1918e-1024x612_1796908368921.jpg",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Căn hộ cho thuê ở Hồ Tây Hà Nội",
+      "cat": "can-ho",
+      "type": "Căn Hộ Dịch Vụ",
+      "loc": "Tây Hồ, Hà Nội",
+      "img": "images/4-1-1024x538_1796908404325.jpg",
+      "badge": "",
+      "size": "",
+      "status": "active",
+      "desc": "",
+      "gallery": [
+        {
+          "src": "images/1-2-1024x691_1796908410305.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/3-4-1024x768_1796908410503.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/4-1-1024x538_1796908410661.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/48362668_10211055798865861_4767644273879_1796908410702.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/48392654_10211055799385874_2250122152214_1796908410736.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/49714012_10211193709313536_6596118762112_1796908410765.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/50230561_10211253520768785_8457328039376_1796908410794.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/50408639_10211253521088793_8569511618780_1796908410823.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/sanh1-1-1024x691_1796908410859.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/sanh2-1024x691_1796908410894.jpg",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Nội thất căn hộ tại khu Seasons Avenue Thanh Xuân",
+      "cat": "can-ho",
+      "type": "Chung Cư",
+      "loc": "Thanh Xuân, Hà Nội",
+      "img": "images/IMG_20181202_085730-1024x768_1796908432107.jpg",
+      "badge": "",
+      "size": "pm-tall",
+      "status": "active",
+      "desc": "",
+      "gallery": [
+        {
+          "src": "images/46439063_10210901544809606_6839899761508_1796908441612.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/46480218_10210901545209616_7612205387512_1796908441891.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/48961949_10211120216556263_7594007022668_1796908442026.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/49037979_10211101312643677_1086860741476_1796908442177.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/49900185_10211219024426398_8703025934216_1796908442269.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/50061709_10211260297898209_3700488013428_1796908442328.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/50063367_10211219024626403_5414833516821_1796908442381.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/50277577_10211219025546426_9028701978443_1796908442429.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/50535003_10211260298098214_1387101473980_1796908442485.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/50644056_10211260299498249_5650212056947_1796908442531.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/50682929_10211260298338220_3062955076738_1796908442587.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/50739344_10211302897363169_1882264418130_1796908442640.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/50999268_10211260298858233_8274464476695_1796908442692.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/51212013_10211302896283142_4568715317307_1796908442752.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/51626503_10211312662007279_5804764616848_1796908442788.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/51899534_10211365689092923_2500789281266_1796908442844.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/IMG_20181202_085710-1024x819_1796908442888.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/IMG_20181202_085715-1024x819_1796908442943.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/IMG_20181202_085726-1024x922_1796908443029.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/IMG_20181202_085730-1024x768_1796908443085.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/IMG_20181202_085736-751x1024_1796908443129.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/IMG_20181202_085742-1024x888_1796908443177.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/IMG_20181202_085812-1024x853_1796908443220.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/IMG_20181202_085830-1024x704_1796908443260.jpg",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Căn biệt thự đảo Ecopark Grand the Island",
+      "cat": "biet-thu",
+      "type": "Biệt Thự Đảo",
+      "loc": "Ecopark, Hưng Yên",
+      "img": "images/project_ecopark.jpg",
+      "badge": "Biệt Thự Đảo",
+      "size": "pm-tall",
+      "status": "active",
+      "desc": ""
+    },
+    {
+      "id": 21,
+      "name": "Căn hộ khu Ngoại Giao Đoàn Hồ Tây",
+      "cat": "can-ho",
+      "type": "Căn Hộ Cao Cấp",
+      "loc": "Tây Hồ, Hà Nội",
+      "img": "images/IMG_20190625_072838-1024x789_1796908496558.jpg",
+      "badge": "Ngoại Giao Đoàn",
+      "size": "pm-featured",
+      "status": "active",
+      "desc": "",
+      "gallery": [
+        {
+          "src": "images/20190714_193424-1024x1024_1796908502802.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/20190717_182936-1024x1024_1796908503064.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/20190717_210503-1024x1024_1796908503300.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/20190718_112825-1024x1024_1796908503408.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/20190719_135950-1024x1024_1796908503491.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/20190719_140217-1024x1024_1796908503610.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/20190719_140227-1024x1024_1796908503772.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/IMG_20190625_072714-1024x576_1796908503856.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/IMG_20190625_072742-1024x626_1796908503900.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/IMG_20190625_072811-1024x683_1796908503949.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/IMG_20190625_072838-1024x789_1796908503983.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/IMG_20190625_072850-1024x789_1796908504024.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/IMG_20190625_073033-1024x864_1796908504065.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/IMG_20190625_073053-1024x576_1796908504121.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/IMG_20190718_171917-1024x1024_1796908504174.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/z-1024x1024_1796908504236.jpg",
+          "caption": ""
+        }
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "id": 1,
+      "title": "Hãy mua tài sản – những thứ có thể giúp bạn tăng thêm tiền",
+      "date": "2023-11-15",
+      "tag": "Đầu Tư",
+      "img": "images/project_office.jpg",
+      "excerpt": "Tài sản sinh lời là chìa khóa để tạo ra tự do tài chính. Tìm hiểu cách lựa chọn tài sản đúng đắn để đồng tiền làm việc cho bạn...",
+      "content": "Tài sản là những thứ đưa tiền vào túi bạn; tiêu sản là những thứ lấy tiền ra khỏi túi bạn. Người giàu tập trung mua tài sản, còn phần đông chúng ta lại vô tình mua tiêu sản và nghĩ rằng đó là tài sản.\n\nBất động sản cho thuê là một trong những tài sản phổ biến nhất tại Việt Nam: căn hộ dịch vụ, văn phòng nhỏ, mặt bằng kinh doanh… Khi được thiết kế và hoàn thiện nội thất hợp lý, một căn hộ cho thuê có thể tăng giá thuê 15–30% và rút ngắn thời gian trống phòng.\n\nTrước khi xuống tiền, hãy tính kỹ dòng tiền: giá thuê dự kiến, chi phí vận hành, chi phí hoàn thiện nội thất và tỷ suất lợi nhuận trên vốn. HHG sẵn sàng tư vấn miễn phí phương án hoàn thiện tối ưu chi phí cho căn hộ đầu tư của bạn."
+    },
+    {
+      "id": 2,
+      "title": "Thuế thuê nhà, điều cần biết khi cho thuê nhà",
+      "date": "2023-10-10",
+      "tag": "Pháp Lý",
+      "img": "images/project_kitchen.jpg",
+      "excerpt": "Những quy định về thuế mà chủ nhà cho thuê cần nắm rõ để tránh rủi ro.",
+      "content": "Cá nhân cho thuê nhà có tổng doanh thu cho thuê trên 100 triệu đồng/năm phải kê khai và nộp thuế, gồm thuế giá trị gia tăng và thuế thu nhập cá nhân theo tỷ lệ trên doanh thu.\n\nChủ nhà có thể tự khai hoặc ủy quyền cho bên thuê khai, nộp thay. Hợp đồng thuê nên ghi rõ bên nào chịu trách nhiệm về thuế để tránh tranh chấp.\n\nLưu ý: quy định có thể thay đổi theo từng thời kỳ – hãy tham khảo cơ quan thuế hoặc chuyên gia trước khi ký hợp đồng."
+    },
+    {
+      "id": 3,
+      "title": "Những 'tử huyệt' khi đầu tư địa ốc cần tránh",
+      "date": "2023-09-05",
+      "tag": "Đầu Tư",
+      "img": "images/project_mep.jpg",
+      "excerpt": "Pháp lý, đòn bẩy và tâm lý đám đông – những sai lầm khiến nhà đầu tư thua lỗ.",
+      "content": "1. Bỏ qua pháp lý: luôn kiểm tra sổ đỏ, quy hoạch và giấy phép xây dựng trước khi đặt cọc.\n\n2. Dùng đòn bẩy quá mức: khoản vay nên nằm trong khả năng trả nợ ngay cả khi tài sản chưa sinh lời.\n\n3. Chạy theo đám đông: mua vì 'sốt đất' thay vì giá trị sử dụng thực tế thường dẫn đến kẹt vốn.\n\n4. Không tính chi phí hoàn thiện: chi phí nội thất và sửa chữa có thể chiếm 10–20% tổng vốn – hãy dự toán từ đầu."
+    },
+    {
+      "id": 4,
+      "title": "7 kinh nghiệm quý giá khi mua nhà lần đầu",
+      "date": "2023-08-20",
+      "tag": "Kinh Nghiệm",
+      "img": "images/project_bedroom.jpg",
+      "excerpt": "Từ xác định ngân sách đến kiểm tra bàn giao – checklist cho người mua nhà lần đầu.",
+      "content": "1. Xác định ngân sách thực tế, bao gồm cả chi phí nội thất và phí phát sinh.\n2. Ưu tiên vị trí và tiện ích hơn diện tích.\n3. Kiểm tra pháp lý dự án và chủ đầu tư.\n4. Xem nhà vào nhiều khung giờ khác nhau.\n5. Kiểm tra kỹ hệ thống điện, nước, chống thấm khi nhận bàn giao.\n6. Lên phương án thiết kế nội thất trước khi nhận nhà để tiết kiệm thời gian.\n7. Chọn đơn vị thi công có hợp đồng rõ ràng và chính sách bảo hành dài hạn."
+    }
+  ],
+  "testimonials": [
+    {
+      "id": 1,
+      "name": "Nguyễn Thị Thanh",
+      "role": "Căn hộ Golden Park, Hà Nội",
+      "stars": 5,
+      "text": "Tôi rất hài lòng với chất lượng thi công và thiết kế của HHG. Đội ngũ làm việc rất chuyên nghiệp và tận tâm, hoàn thành đúng tiến độ cam kết."
+    },
+    {
+      "id": 2,
+      "name": "Trần Minh Hoàng",
+      "role": "Chủ showroom, Hà Nội",
+      "stars": 5,
+      "text": "Showroom được HHG thiết kế và thi công đạt chuẩn quốc tế, vượt ngoài mong đợi của chúng tôi. Sẽ tiếp tục hợp tác."
+    },
+    {
+      "id": 3,
+      "name": "Phạm Quốc Long",
+      "role": "Căn hộ Center Point, Cầu Giấy",
+      "stars": 5,
+      "text": "Căn hộ áp mái tại Center Point được hoàn thiện đẹp hơn cả tưởng tượng. Vật liệu cao cấp, thợ thi công lành nghề và đúng tiến độ."
+    }
+  ],
+  "faqs": [
+    {
+      "id": 1,
+      "q": "Chi phí thi công nội thất căn hộ khoảng bao nhiêu?",
+      "a": "Chi phí phụ thuộc diện tích, phong cách và vật liệu lựa chọn. HHG có xưởng sản xuất riêng nên giá luôn cạnh tranh. Gửi diện tích căn hộ cho chúng tôi để nhận báo giá chi tiết từng hạng mục trong 24h – hoàn toàn miễn phí."
+    },
+    {
+      "id": 2,
+      "q": "Thời gian thi công mất bao lâu?",
+      "a": "Căn hộ 70–120m² thường hoàn thiện trong 30–45 ngày; biệt thự, showroom từ 60–90 ngày. Tiến độ được ghi rõ trong hợp đồng."
+    },
+    {
+      "id": 3,
+      "q": "HHG có tư vấn thiết kế miễn phí không?",
+      "a": "Có. Chúng tôi khảo sát và tư vấn phương án bố trí miễn phí. Khi ký hợp đồng thi công trọn gói, khách hàng được ưu đãi phí thiết kế."
+    },
+    {
+      "id": 4,
+      "q": "Chính sách bảo hành như thế nào?",
+      "a": "Đồ gỗ nội thất được bảo hành dài hạn theo hợp đồng, bảo trì trọn đời. Đội ngũ kỹ thuật hỗ trợ nhanh chóng khi có yêu cầu."
+    },
+    {
+      "id": 5,
+      "q": "HHG nhận thi công ở khu vực nào?",
+      "a": "Chúng tôi thi công chủ yếu tại Hà Nội và các tỉnh lân cận, đồng thời nhận công trình tại Đà Nẵng và nhiều tỉnh thành khác."
+    }
+  ]
+}
