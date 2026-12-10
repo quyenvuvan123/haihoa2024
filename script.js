@@ -202,27 +202,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (msg && message && !msg.value.includes(message)) msg.value = message + (msg.value ? '\n' + msg.value : '');
   }
 
-  /* ---------- 10. Lead submission (FormSubmit – no backend needed) ---------- */
-  async function sendLead(fields) {
-    const c = company();
-    const to = c.leadEmail || c.email;
-    if (!to) throw new Error('no-email');
-    const res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), {
+  /* ---------- 10. Lead submission (Google Apps Script Web App) ---------- */
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycbxvO2M9r55JbdmyPRaaOYd9Hxndgduk1ZM0msKwHpz4kqeRf3tZ1-69ljoCZRPkFEJ8/exec';
+
+  async function sendLead({ name, phone, service = '', area = '', message = '' }) {
+    const res = await fetch(GAS_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(Object.assign({
-        _subject: '🔔 Khách hàng mới từ website HHG – ' + (fields['Họ tên'] || ''),
-        _template: 'table',
-        'Trang': location.href,
-        'Thời gian': new Date().toLocaleString('vi-VN')
-      }, fields))
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ name, phone, service, area, message })
     });
-    const json = await res.json().catch(() => ({}));
-    if (!res.ok || String(json.success) === 'false') throw new Error(json.message || 'HTTP ' + res.status);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
     try { localStorage.setItem('hhg_lead_sent', Date.now()); } catch (e) {}
     if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead');
     if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
-    return json;
+    return res.text().catch(() => '');
   }
   const phoneOk = (v) => /^(0|\+84)\d{8,10}$/.test(String(v).replace(/[\s.\-]/g, ''));
 
@@ -232,6 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       const nameInput = $('#name'), phoneInput = $('#phone');
       const nameError = $('#nameError'), phoneError = $('#phoneError');
+      const formSuccess = $('#formSuccess'), formFail = $('#formFail');
       [nameInput, phoneInput].forEach(el => el.classList.remove('error'));
       [nameError, phoneError].forEach(el => el.classList.remove('show'));
       let valid = true;
@@ -241,28 +235,33 @@ document.addEventListener('DOMContentLoaded', () => {
       if (form._honey && form._honey.value) return; // bot
 
       const btn = $('#submitBtn');
+      const btnText = btn.querySelector('.btn-text');
+      const btnLoading = btn.querySelector('.btn-loading');
       btn.disabled = true;
-      btn.querySelector('.btn-text').classList.add('hidden');
-      btn.querySelector('.btn-loading').classList.remove('hidden');
-      $('#formFail').classList.add('hidden');
+      btnText.classList.add('hidden');
+      btnLoading.textContent = 'Đang gửi thông tin...';
+      btnLoading.classList.remove('hidden');
+      formFail.classList.add('hidden');
+      formSuccess.classList.add('hidden');
       try {
         await sendLead({
-          'Họ tên': nameInput.value.trim(),
-          'Điện thoại': phoneInput.value.trim(),
-          'Dịch vụ': $('#service').value || '(chưa chọn)',
-          'Diện tích': $('#area').value || '',
-          'Yêu cầu': $('#message').value || ''
+          name: nameInput.value.trim(),
+          phone: phoneInput.value.trim(),
+          service: $('#service').value.trim(),
+          area: $('#area').value.trim(),
+          message: $('#message').value.trim()
         });
-        $('#formSuccess').classList.remove('hidden');
         form.reset();
-        setTimeout(() => $('#formSuccess').classList.add('hidden'), 8000);
+        formFail.classList.add('hidden');
+        formSuccess.classList.remove('hidden');
       } catch (err) {
         console.warn('Lead send failed:', err);
-        $('#formFail').classList.remove('hidden');
+        formSuccess.classList.add('hidden');
+        formFail.classList.remove('hidden');
       } finally {
         btn.disabled = false;
-        btn.querySelector('.btn-text').classList.remove('hidden');
-        btn.querySelector('.btn-loading').classList.add('hidden');
+        btnText.classList.remove('hidden');
+        btnLoading.classList.add('hidden');
       }
     });
   }
@@ -496,13 +495,19 @@ document.addEventListener('DOMContentLoaded', () => {
     if (f._honey.value) return;
     if (f.name.value.trim().length < 2) { msg.textContent = 'Vui lòng nhập họ tên.'; f.name.focus(); return; }
     if (!phoneOk(f.phone.value)) { msg.textContent = 'Số điện thoại chưa đúng.'; f.phone.focus(); return; }
-    btn.disabled = true; msg.textContent = 'Đang gửi...';
+    btn.disabled = true; msg.textContent = 'Đang gửi thông tin...';
     try {
-      await sendLead({ 'Họ tên': f.name.value.trim(), 'Điện thoại': f.phone.value.trim(), 'Nguồn': 'Popup ưu đãi' });
-      msg.textContent = '✅ Đã nhận! Chúng tôi sẽ gọi lại sớm nhất.';
-      f.reset(); setTimeout(hidePopup, 2500);
+      await sendLead({
+        name: f.name.value.trim(),
+        phone: f.phone.value.trim(),
+        service: 'Popup ưu đãi',
+        area: '',
+        message: 'Đăng ký từ Popup ưu đãi'
+      });
+      msg.innerHTML = '✅ Đã nhận thông tin! Kỹ sư sẽ liên hệ trong 5 phút. <a href="https://zalo.me/0912263618" target="_blank" rel="noopener" style="color:#0068ff;font-weight:700;text-decoration:underline">Nhắn Zalo ngay</a>';
+      f.reset();
     } catch (err) {
-      msg.innerHTML = '⚠️ Chưa gửi được – vui lòng gọi <a href="tel:' + esc((H.digits || (x => x))(company().phone1)) + '">' + esc((H.fmtPhone || (x => x))(company().phone1)) + '</a>.';
+      msg.innerHTML = '⚠️ Lỗi mạng – vui lòng gọi <a href="tel:0912263618">091 226 3618</a> hoặc <a href="https://zalo.me/0912263618" target="_blank" rel="noopener">nhắn Zalo</a>.';
     } finally { btn.disabled = false; }
   });
 
