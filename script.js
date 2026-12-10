@@ -458,6 +458,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
   // Navigation arrows are bound inside showProject so they step through photos of the current project
+  // Touch swipe left/right on modal photo for mobile
+  const dmMedia = $('.dm-media', modal);
+  if (dmMedia) {
+    let dmStartX = 0;
+    dmMedia.addEventListener('touchstart', e => { dmStartX = e.touches[0].clientX; }, { passive: true });
+    dmMedia.addEventListener('touchend', e => {
+      const diff = dmStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 45) (diff > 0 ? $('#dmNext') : $('#dmPrev'))?.click();
+    }, { passive: true });
+  }
 
   /* ---------- 12. Lead popup (once every 3 days, after engagement) ---------- */
   const popup = $('#leadPopup');
