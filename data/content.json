@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T14:14:08.318Z",
+  "updatedAt": "2026-12-11T11:04:09.886Z",
   "company": {
     "name": "Công Ty Cổ Phần Hài Hòa Việt Nam",
     "website": "www.haihoavn.com",
@@ -29,9 +29,11 @@
       "Xưởng sản xuất riêng – giá tận gốc"
     ],
     "slides": [
-      "images/hero_interior.jpg",
-      "images/project_livingroom.jpg",
-      "images/project_bedroom.jpg"
+      "images/hero_slide_1796987027461_17.jpg",
+      "images/hero_slide_1796987030905_18.jpg",
+      "images/hero_slide_1796987034473_19.jpg",
+      "images/hero_slide_1796987038298_20.jpg",
+      "images/hero_slide_1796987041900_21.jpg"
     ],
     "urgencyText": "Tư vấn thiết kế MIỄN PHÍ + Chiết khấu 5% cho hợp đồng ký trong tháng {thang}!",
     "urgencyCta": "Nhận Ưu Đãi Ngay",
@@ -42,9 +44,9 @@
     "eyebrow": "Về Chúng Tôi",
     "title": "CÔNG TY CP",
     "accent": "HÀI HÒA VIỆT NAM",
-    "img": "images/project_livingroom.jpg",
     "badgeNum": "10+",
     "badgeText": "Năm Kinh Nghiệm",
+    "img": "images/about_1796987044789_22.jpg",
     "paragraphs": [
       "HHG khởi nguồn từ những kiến trúc sư tâm huyết, sau nhiều năm đi vào xây dựng và phát triển, chúng tôi đã trở thành một đơn vị đáng tin cậy trong việc tư vấn – thiết kế – thi công kiến trúc và nội thất tại Việt Nam.",
       "Với đội ngũ kiến trúc sư dày dặn kinh nghiệm và đầy tính sáng tạo, chúng tôi đã thiết kế những công trình đẳng cấp như biệt thự sang trọng, căn hộ cao cấp, nhà phố hiện đại… đáp ứng yêu cầu của cả những khách hàng khó tính nhất."
@@ -100,7 +102,7 @@
     "title": "THI CÔNG",
     "accent": "CƠ ĐIỆN ME",
     "desc": "Hệ thống cơ điện là \"mạch máu\" của công trình. HHG thiết kế và thi công đồng bộ MEP cho căn hộ, văn phòng, nhà hàng, showroom – vận hành ổn định, tiết kiệm năng lượng.",
-    "img": "images/project_mep.jpg",
+    "img": "images/mep_1796987047108_23.jpg",
     "chip": "⚡ Chuẩn kỹ thuật – An toàn PCCC",
     "items": [
       {
@@ -168,8 +170,69 @@
       "loc": "Hà Nội",
       "desc": "từ căn 2 phòng ngủ biến thành 3 phòng ngủ sang trọng và cao cấp",
       "badge": "",
-      "img": "images/hero_interior.jpg",
-      "gallery": [],
+      "img": "images/proj_22_1796986974770_1.jpg",
+      "gallery": [
+        {
+          "src": "images/proj_22_g0_1796986978735_2.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/proj_22_g1_1796986982672_3.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/proj_22_g2_1796986985714_4.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/proj_22_g3_1796986988873_5.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/proj_22_g4_1796986991956_6.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/proj_22_g5_1796986995660_7.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/proj_22_g6_1796986998732_8.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/proj_22_g7_1796987001981_9.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/proj_22_g8_1796987005119_10.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/proj_22_g9_1796987008320_11.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/proj_22_g10_1796987011463_12.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/proj_22_g11_1796987014891_13.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/proj_22_g12_1796987018043_14.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/proj_22_g13_1796987021171_15.jpg",
+          "caption": ""
+        },
+        {
+          "src": "images/proj_22_g14_1796987024139_16.jpg",
+          "caption": ""
+        }
+      ],
       "size": "",
       "status": "active"
     },
